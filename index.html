@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.6">
+<meta name="revela-ver" content="2.7">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Editor de fotos no navegador com duas etapas: primeiro melhora a qualidade da imagem (redução de ruído, nitidez, contraste local, exposição, sombras e realces, balanço de branco, cores e ampliação 2x ou 4x), depois aplica filtros de gradação de cor estilo filme, nas categorias Filmes Crux, Filmes Orion e Filmes Lyra e em famílias como Kodak, Fuji, quentes, frios e preto e branco, com favoritos, filtros próprios criados a partir da edição e grão fino, médio ou grosso; bordas prontas e próprias (filme, selo, polaroid) e Dump do mês: mosaico de 5 a 13 fotos em 1:1 ou 9:16. Interface escura e minimalista, com comparação antes e depois e exportação em JPG ou PNG. Parecido com Lightroom ou VSCO.">
+<meta name="claude:search" content="Editor de fotos no navegador com duas etapas: primeiro melhora a qualidade da imagem (redução de ruído, nitidez, contraste local, exposição, sombras e realces, balanço de branco, cores e ampliação 2x ou 4x), depois aplica filtros de gradação de cor estilo filme, nas categorias Filmes Crux, Filmes Orion, Filmes Lyra e Filmes Cygnus e em famílias como Kodak, Fuji, quentes, frios e preto e branco, com favoritos, filtros próprios criados a partir da edição e grão fino, médio ou grosso; bordas prontas e próprias (filme, selo, polaroid) e Dump do mês: mosaico de 5 a 13 fotos em 1:1 ou 9:16. Interface escura e minimalista, com comparação antes e depois e exportação em JPG ou PNG. Parecido com Lightroom ou VSCO.">
 <style>
 /* ===== tokens de design ===== */
 :root{color-scheme:dark;
@@ -465,7 +465,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
    <div class="pv" id="pFil" hidden>
     <div class="ps">
      <div class="ph"><h2 class="disp" data-t="sFil"></h2></div>
-     <div class="catrow" id="catRow"><span class="cur" id="fCur" hidden></span><div class="pills" id="cats" role="tablist"><button data-c="fav" data-t="cFav"></button><button data-c="pop" data-t="cPop"></button><button data-c="pin">Crux</button><button data-c="can">Orion</button><button data-c="lyr">Lyra</button><button data-c="kod" data-t="cKod"></button><button data-c="fuj" data-t="cFuj"></button><button data-c="qte" data-t="cQte"></button><button data-c="fri" data-t="cFri"></button><button data-c="viv" data-t="cViv"></button><button data-c="des" data-t="cDes"></button><button data-c="pb" data-t="cPb"></button><button data-c="my" data-t="cMy"></button></div></div>
+     <div class="catrow" id="catRow"><span class="cur" id="fCur" hidden></span><div class="pills" id="cats" role="tablist"><button data-c="fav" data-t="cFav"></button><button data-c="pop" data-t="cPop"></button><button data-c="pin">Crux</button><button data-c="can">Orion</button><button data-c="lyr">Lyra</button><button data-c="cyg">Cygnus</button><button data-c="kod" data-t="cKod"></button><button data-c="fuj" data-t="cFuj"></button><button data-c="qte" data-t="cQte"></button><button data-c="fri" data-t="cFri"></button><button data-c="viv" data-t="cViv"></button><button data-c="des" data-t="cDes"></button><button data-c="pb" data-t="cPb"></button><button data-c="my" data-t="cMy"></button></div></div>
      <div class="pills" id="tcats" role="tablist" hidden><button data-k="all" class="on" data-t="tAll"></button><button data-k="luz" data-t="tLuz"></button><button data-k="cor" data-t="tCor"></button><button data-k="efe" data-t="tEfe"></button></div>
      <div class="fg" id="fg"></div>
      <div class="tg" id="tg" hidden></div>
@@ -651,7 +651,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.6 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.7 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1011,6 +1011,32 @@ const LYR=[
  {n:'U4',p:{con:14,sat:5,grade:{sh:[190,26],hi:[30,24]},grain:12}},
  {n:'B1',p:{bw:true,mix:[0.3,0.55,0.15],con:34,bl:-7,wh:5,grain:22}}
 ];
+/* Filmes Cygnus: recriações dos looks mais usados de um app de câmera para comida e cotidiano (fontes em FILTROS-CYGNUS.md);
+   os 12 primeiros são os favoritos do Wes, na ordem que ele escolheu. Valores já na força final, sem reforço extra */
+const CYG=[
+ {n:'Plate',p:{exp:0.1,temp:6,tint:2,con:8,sat:6,vib:12,sh:10,hi:-8,wh:6,grade:{hi:[45,10]}}},
+ {n:'FL1',p:{exp:0.02,temp:8,con:-10,sat:-22,bl:12,wh:-8,grade:{sh:[30,14],hi:[45,14]},curve:{b:[[0,0.05],[1,0.92]]},grain:14}},
+ {n:'SI3',p:{exp:0.14,temp:-2,con:-12,sat:-14,bl:8,sh:12,hi:-6,grade:{sh:[210,6],hi:[40,6]},grain:4}},
+ {n:'IN1',p:{temp:10,tint:4,con:12,sat:6,vib:14,grade:{sh:[205,16],hi:[30,22]},grain:6}},
+ {n:'ME4',p:{temp:4,con:10,sat:8,vib:18,grade:{sh:[195,14],hi:[25,16]},curve:{r:[[0,0],[0.5,0.53],[1,1]]},grain:8}},
+ {n:'ME3',p:{exp:-0.04,temp:10,con:14,sat:-4,bl:6,grade:{sh:[40,14],hi:[35,20]},curve:{b:[[0,0.06],[1,0.9]]},grain:12}},
+ {n:'Cheese2',p:{exp:0.1,temp:16,tint:3,con:6,sat:10,vib:10,sh:8,hi:-10,grade:{sh:[40,8],hi:[50,22]}}},
+ {n:'Salt',p:{exp:0.16,temp:8,con:-4,sat:-6,sh:12,hi:-12,wh:8,grade:{hi:[45,12]}}},
+ {n:'SP2',p:{exp:0.1,temp:-2,tint:4,con:-16,sat:-24,bl:14,hi:-10,grade:{sh:[220,10],hi:[330,8]},grain:8}},
+ {n:'35mm 1',p:{temp:6,tint:4,con:10,sat:8,vib:14,bl:6,grade:{sh:[185,20],hi:[20,16]},curve:{b:[[0,0.07],[1,0.92]]},grain:18}},
+ {n:'35mm 4',p:{temp:10,con:16,sat:4,bl:8,grade:{sh:[180,26],hi:[30,22]},curve:{r:[[0,0.03],[0.5,0.54],[1,1]]},grain:22}},
+ {n:'PL1',p:{exp:0.12,temp:-10,tint:-4,con:-6,sat:-10,vib:6,sh:10,wh:10,grade:{sh:[170,10],hi:[190,6]},grain:2}},
+ {n:'YU4',p:{exp:0.08,temp:12,con:12,sat:18,vib:16,sh:6,grade:{hi:[40,14]}}},
+ {n:'CL4',p:{exp:0.08,temp:2,con:14,sat:10,vib:22,sh:6,hi:-6,wh:6,grade:{hi:[50,6]}}},
+ {n:'FR2',p:{exp:0.06,temp:-8,tint:-6,con:12,sat:12,vib:18,grade:{sh:[160,10],hi:[60,8]}}},
+ {n:'BQ1',p:{temp:18,tint:4,con:22,sat:14,bl:-6,grade:{sh:[25,14],hi:[40,20]},grain:6}},
+ {n:'SW1',p:{exp:0.12,temp:4,tint:10,con:-8,sat:-4,bl:8,grade:{sh:[330,10],hi:[350,12]},grain:2}},
+ {n:'PO1',p:{exp:0.06,temp:14,con:14,sat:16,vib:14,grade:{sh:[200,16],hi:[40,18]},grain:6}},
+ {n:'TR1',p:{temp:6,con:16,sat:20,vib:20,grade:{sh:[180,22],hi:[30,16]},grain:4}},
+ {n:'PI2',p:{exp:0.08,temp:10,tint:-4,con:-4,sat:4,bl:6,grade:{sh:[90,10],hi:[50,16]},grain:8}},
+ {n:'RO1',p:{exp:0.06,temp:8,tint:8,con:-12,sat:-10,bl:12,wh:-6,grade:{sh:[340,10],hi:[30,16]},grain:10}},
+ {n:'CR1',p:{con:26,sat:10,vib:10,sh:-4,wh:8,bl:-6,grade:{hi:[40,8]}}}
+];
 /* reforço dos filmes: 2.0 deixou Crux e Orion 20% mais fortes e a 2.1 mais 30% em todos (Crux e Orion 1,56x, Lyra 1,3x);
    o contraste e a saturação têm teto para não estourar pele e altas luzes; p0 guarda o valor antigo para reconhecer filtros próprios salvos antes */
 (()=>{const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),r3=v=>Math.round(v*1000)/1000;
@@ -1021,17 +1047,17 @@ const LYR=[
   if(p.curve)for(const c in p.curve){const pts=p.curve[c];if(Array.isArray(pts))p.curve[c]=pts.map(([x,y])=>[x,r3(cl(x+(y-x)*k,0,1))]);}
  });
  boost(PIN,1.56);boost(CAN,1.56);boost(LYR,1.3);})();
-PIN.forEach((f,i)=>f.id='pin'+i);CAN.forEach((f,i)=>f.id='can'+i);LYR.forEach((f,i)=>f.id='lyr'+i);
-const FBY={};[...PIN,...CAN,...LYR].forEach(f=>FBY[f.id]=f);
+PIN.forEach((f,i)=>f.id='pin'+i);CAN.forEach((f,i)=>f.id='can'+i);LYR.forEach((f,i)=>f.id='lyr'+i);CYG.forEach((f,i)=>f.id='cyg'+i);
+const FBY={};[...PIN,...CAN,...LYR,...CYG].forEach(f=>FBY[f.id]=f);
 
 /* ---------- favoritos e filtros próprios: guardados só neste navegador (localStorage), nunca enviados ---------- */
 const LSK='revela.filtros.v1',ST={favs:[],my:[],bd:[]};
 const okMy=o=>o&&typeof o.id==='string'&&/^my_[a-z0-9]{4,24}$/.test(o.id)&&typeof o.n==='string'&&o.n.length<=60&&o.p&&typeof o.p==='object'&&Array.isArray(o.p.chain);
-const okId=x=>typeof x==='string'&&/^(pin|can|lyr)\d{1,3}$|^my_[a-z0-9]{4,24}$/.test(x);
-function allF(){return [...PIN,...CAN,...LYR,...ST.my];}
+const okId=x=>typeof x==='string'&&/^(pin|can|lyr|cyg)\d{1,3}$|^my_[a-z0-9]{4,24}$/.test(x);
+function allF(){return [...PIN,...CAN,...LYR,...CYG,...ST.my];}
 /* categorias da faixa de filtros: um filtro pode estar em várias; famílias pelo visual original de cada filme */
-const FILMS=[...PIN,...CAN,...LYR].filter(f=>f.p&&Object.keys(f.p).length);
-const POPN=['Kodak Portra 400','Kodak Gold 200','A6','Fujifilm 400','C1','Kodak ColorPlus 200','M5','F2','KK1','Kodak UltraMax','HB2','GR F','NT16','135 NE','C400','Kodak Portra 160','P5','B1'];
+const FILMS=[...PIN,...CAN,...LYR,...CYG].filter(f=>f.p&&Object.keys(f.p).length);
+const POPN=['Kodak Portra 400','Kodak Gold 200','A6','Fujifilm 400','C1','Kodak ColorPlus 200','M5','F2','KK1','Kodak UltraMax','HB2','GR F','NT16','135 NE','C400','Kodak Portra 160','P5','B1','Plate','FL1','ME3','35mm 1','YU4','CL4'];
 const FAM=(()=>{const q=f=>f.p0||f.p,shH=f=>{const g=q(f).grade&&q(f).grade.sh;return g?g[0]:-1;},m={};
  m.pop=POPN.map(n=>FILMS.find(f=>f.n===n)).filter(Boolean);
  m.kod=FILMS.filter(f=>/^Kodak|^KK1$|^K1$/.test(f.n));
@@ -1041,15 +1067,15 @@ const FAM=(()=>{const q=f=>f.p0||f.p,shH=f=>{const g=q(f).grade&&q(f).grade.sh;r
  m.viv=FILMS.filter(f=>!q(f).bw&&((q(f).sat||0)>=12||(q(f).con||0)>=24&&(q(f).sat||0)>=0));
  m.des=FILMS.filter(f=>!q(f).bw&&((q(f).sat||0)<=-10&&(q(f).con||0)<=10||(q(f).bl||0)>=8||(q(f).con||0)<=-6&&(q(f).sat||0)<=-6));
  m.pb=FILMS.filter(f=>q(f).bw);return m;})();
-const FCATS=['fav','pop','pin','can','lyr','kod','fuj','qte','fri','viv','des','pb','my'];
+const FCATS=['fav','pop','pin','can','lyr','cyg','kod','fuj','qte','fri','viv','des','pb','my'];
 /* filtros próprios ficam no topo da aba do filtro em que foram baseados, junto dos favoritos; sem base, em Filmes Crux */
-function myHome(m){if(!okId(m.base)||!FBY[m.base]||m.base.startsWith('my_')){const c=m.p&&m.p.chain&&m.p.chain[0];if(c&&c.p){const j=JSON.stringify(c.p),f=[...PIN,...CAN,...LYR].find(x=>JSON.stringify(x.p)===j||(x.p0&&JSON.stringify(x.p0)===j));m.base=f?f.id:null;}else m.base=null;}
- m.cat=m.base?m.base.slice(0,3):(m.cat==='can'||m.cat==='lyr'?m.cat:'pin');}
+function myHome(m){if(!okId(m.base)||!FBY[m.base]||m.base.startsWith('my_')){const c=m.p&&m.p.chain&&m.p.chain[0];if(c&&c.p){const j=JSON.stringify(c.p),f=[...PIN,...CAN,...LYR,...CYG].find(x=>JSON.stringify(x.p)===j||(x.p0&&JSON.stringify(x.p0)===j));m.base=f?f.id:null;}else m.base=null;}
+ m.cat=m.base?m.base.slice(0,3):(m.cat==='can'||m.cat==='lyr'||m.cat==='cyg'?m.cat:'pin');}
 function tabList(cat){const isF=f=>ST.favs.includes(f.id);
  if(cat==='fav')return ST.favs.map(id=>FBY[id]).filter(Boolean);
  if(cat==='my')return ST.my.slice();
  if(FAM[cat]){const l=FAM[cat];return [...l.filter(isF),...l.filter(f=>!isF(f))];}
- const base=cat==='can'?CAN:cat==='lyr'?LYR:PIN;
+ const base=cat==='can'?CAN:cat==='lyr'?LYR:cat==='cyg'?CYG:PIN;
  const fv=[...base,...ST.my.filter(m=>m.cat===cat)].filter(isF).sort((a,b)=>ST.favs.indexOf(a.id)-ST.favs.indexOf(b.id));
  const mine=ST.my.filter(m=>m.cat===cat&&!isF(m));
  return [...fv,...mine,...base.filter(f=>!isF(f))];}
@@ -1464,7 +1490,7 @@ $('#bMk').onclick=async()=>{
  const name=await nameDialog(T.nfT,T.nfM,cur?T.myName(cur.n):T.myNameN(ST.my.length+1));
  if(!name)return;
  const chain=[];if(a.preset)chain.push({p:a.preset,I:a.I});const fp=ENG.fineParams(a.fine);if(fp)chain.push({p:fp,I:1});
- const f={id:uid(),n:name,at:Date.now(),p:{chain},gr:a.grain?{t:a.grain.t,a:a.grain.a}:null,base:cur?(cur.id.startsWith('my_')?cur.base:cur.id):null,cat:cur?(cur.id.startsWith('my_')?cur.cat:null):(S.F.cat==='can'||S.F.cat==='lyr'?S.F.cat:'pin')};myHome(f);if(!f.base&&cur&&cur.id.startsWith('my_'))f.cat=cur.cat;
+ const f={id:uid(),n:name,at:Date.now(),p:{chain},gr:a.grain?{t:a.grain.t,a:a.grain.a}:null,base:cur?(cur.id.startsWith('my_')?cur.base:cur.id):null,cat:cur?(cur.id.startsWith('my_')?cur.cat:null):(S.F.cat==='can'||S.F.cat==='lyr'||S.F.cat==='cyg'?S.F.cat:'pin')};myHome(f);if(!f.base&&cur&&cur.id.startsWith('my_'))f.cat=cur.cat;
  ST.my.push(f);syncMy();saveMy(f);
  const b=snap();Object.assign(S.F,{cat:f.cat,id:f.id,I:100,grAuto:false,fine:DF().fine});if(f.gr){S.F.grT=f.gr.t;S.F.grA[f.gr.t]=f.gr.a;}else S.F.grT='off';commitHist(b);
  renderFil();S.thumbsKey=null;reqThumbs();reqGrade();toast(T.nfOk(name));
@@ -1906,7 +1932,7 @@ function dCommon(){
  const ae=document.activeElement;if(ae!==$('#dT'))$('#dT').value=D[dTK()];$('#dT').maxLength=FRA()?60:40;$('#dTL').textContent=FRA()?T.phrase:T.title;
  $$('#dFra [data-i]').forEach(b=>{const v=FPRE[D.lang][+b.dataset.i];b.textContent=v;b.classList.toggle('on',v===D.ft);});[['#dC1','c1'],['#dC2','c2'],['#dTag','tag']].forEach(([q,k])=>{if(ae!==$(q))$(q).value=D[k];});
  const ms=$('#dMon');ms.innerHTML='';for(let i=0;i<13;i++){const dt=new Date(dNow.getFullYear(),dNow.getMonth()-i,1),o=document.createElement('option');o.value=dt.getFullYear()+'-'+dt.getMonth();o.textContent=DMO[D.lang][dt.getMonth()].charAt(0)+DMO[D.lang][dt.getMonth()].slice(1).toLowerCase()+(D.lang==='pt'?' de ':' ')+dt.getFullYear();ms.appendChild(o);}ms.value=D.yr+'-'+D.mon;
- const fs=$('#dF');if(!fs.options.length||fs.dataset.v!==String(ST.my.length)){fs.innerHTML='';const add=(par,v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;par.appendChild(o);};add(fs,'',T.noFilter);[['Filmes Crux',PIN],['Filmes Orion',CAN.filter(f=>Object.keys(f.p).length)],['Filmes Lyra',LYR],[T.mine,ST.my]].forEach(([t,list])=>{if(!list.length)return;const g=document.createElement('optgroup');g.label=t;list.forEach(f=>add(g,f.id,f.n));fs.appendChild(g);});fs.dataset.v=String(ST.my.length);}
+ const fs=$('#dF');if(!fs.options.length||fs.dataset.v!==String(ST.my.length)){fs.innerHTML='';const add=(par,v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;par.appendChild(o);};add(fs,'',T.noFilter);[['Filmes Crux',PIN],['Filmes Orion',CAN.filter(f=>Object.keys(f.p).length)],['Filmes Lyra',LYR],['Filmes Cygnus',CYG],[T.mine,ST.my]].forEach(([t,list])=>{if(!list.length)return;const g=document.createElement('optgroup');g.label=t;list.forEach(f=>add(g,f.id,f.n));fs.appendChild(g);});fs.dataset.v=String(ST.my.length);}
  fs.value=D.f&&FBY[D.f]?D.f:'';$('#dISl').hidden=!fs.value;const di=$('#dI');di.value=D.I;$('#dIo').textContent=D.I;setF(di);
 }
 function calUI(){
