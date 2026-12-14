@@ -326,12 +326,12 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
 #fsel,#bSet{order:3}
 #fine{order:4}
 #bMk,#bNewB{order:5}
-.fg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64px;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 var(--s3);scrollbar-width:none;margin-bottom:0}
+.fg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70px;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 var(--s3);scrollbar-width:none;margin-bottom:0}
 .fg::-webkit-scrollbar{display:none}
-.fg .ft,.fg .fn0{width:64px}
+.fg .ft,.fg .fn0{width:70px}
 .fg .ft{border-radius:var(--r);overflow:hidden;outline:1px solid transparent;outline-offset:-1px}
 .fg .ft canvas{border-radius:0;outline:none!important;aspect-ratio:1}
-.fg .ft span{background:var(--p3);color:var(--mut);text-align:center;padding:5px 3px;font-size:10px;letter-spacing:.04em}
+.fg .ft span{background:var(--p3);color:var(--mut);text-align:center;padding:4px 3px;font-size:9px;letter-spacing:.03em;line-height:1.2;white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:calc(2.4em + 8px);box-sizing:border-box;overflow-wrap:anywhere}
 .fg .ft.on span{background:var(--ink);color:#0c0d0f}
 .fg .ft.fav span{color:var(--acc)}
 .fg .ft.on.fav span{background:var(--acc);color:#0c0d0f}
@@ -339,7 +339,7 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
 .fg .ft .fv{top:4px;right:5px;font-size:11px}
 .fn0{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;padding:0;scroll-snap-align:start}
 .fn0 i{display:grid;place-items:center;aspect-ratio:1;background:var(--p2);color:var(--mut);font-style:normal;font-size:18px}
-.fn0 span{display:block;background:var(--p3);color:var(--mut);text-align:center;padding:5px 3px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.fn0 span{display:flex;align-items:center;justify-content:center;background:var(--p3);color:var(--mut);text-align:center;padding:4px 3px;font-size:9px;line-height:1.2;height:calc(2.4em + 8px);box-sizing:border-box;text-transform:uppercase;letter-spacing:.03em}
 .fn0.on span{background:var(--ink);color:#0c0d0f}
 .fg .empty{width:240px;padding:10px 4px;white-space:normal;color:var(--mut);font-size:var(--t-s)}
 .tg{display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 var(--s2)}
