@@ -13,7 +13,7 @@ Depois vêm outros filtros conhecidos: YU4, CL4, FR2, BQ1, SW1, PO1, TR1, PI2, R
 | Filtro | Leitura | Base |
 |---|---|---|
 | Plate | limpo, claro, neutro puxando para o quente, bom para pratos | capturas de tela das amostras do app (bolo no prato cinza) |
-| FL1 | filme suave, cores contidas, sombras marrons levantadas | amostra de retrato; etiqueta marrom-oliva |
+| FL1 | desde a 2.8 é uma tabela de cor 3D (25³) ajustada a partir de um par antes e depois feito no app original: tira o amarelado, deixa os brancos neutros e o verde-água mais limpo. Erro médio na metade da foto que ficou fora do ajuste: cerca de 2,4 níveis de 255 (1%) | par de fotos enviado pelo dono do projeto (não fica no repositório) |
 | SI3 | claro, arejado, neutro e macio | amostra de suéteres na cadeira branca; etiqueta cinza |
 | IN1 | cidade no fim de tarde, céu laranja, sombras azuladas | amostra de skyline ao entardecer |
 | ME4 | céu azul vivo, tijolo rosado, retrô leve | amostra de prédio de tijolo |
