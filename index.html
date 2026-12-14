@@ -213,6 +213,13 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
 .ver{opacity:.55;font-style:normal;margin-top:4px}
 #dBadge{position:absolute;left:12px;top:12px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(12,13,15,.78);color:var(--ink);font-size:var(--t-s);letter-spacing:.04em;font-variant-numeric:tabular-nums;pointer-events:none}
 #dBadge.full{background:var(--acc);color:#0c0d0f}
+#dTool{position:absolute;z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,13,15,.9);box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#dTool button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:17px;background:transparent;border:0;padding:0}
+#dTool button:disabled{opacity:.3}
+#dTool button.del{color:#ff8a7a}
+#dTool button:active{background:rgba(255,255,255,.12)}
+#dUndo{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;background:var(--ink);color:#0c0d0f;font-size:var(--t-s);letter-spacing:.06em;text-transform:uppercase;border:0}
+.dl b.x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(12,13,15,.82);color:#fff;font-size:13px;line-height:1;font-weight:400;cursor:pointer}
 #dHint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:var(--t-s);font-style:italic;color:var(--dim);white-space:nowrap;pointer-events:none}
 .dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:var(--s2) 0 var(--s3)}
 .dl button{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--p3);outline:1px solid transparent;outline-offset:2px;padding:0}
@@ -388,7 +395,7 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
   </aside>
  </section>
  <section id="dump" hidden>
-  <div id="dView"><canvas id="dc" width="1080" height="1080"></canvas><div id="dSel"></div><div id="dHint" data-t="dHint"></div><div id="dBadge" hidden></div><div id="dEmpty"><p data-t="dPick"></p><button class="btn pri" id="dAdd0" data-t="addPh"></button></div></div>
+  <div id="dView"><canvas id="dc" width="1080" height="1080"></canvas><div id="dSel"></div><div id="dHint" data-t="dHint"></div><div id="dBadge" hidden></div><div id="dTool" hidden><button type="button" id="dTL" data-ta="prev">←</button><button type="button" id="dTR" data-ta="next">→</button><button type="button" id="dTD" class="del" data-ta="dDel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg></button></div><button type="button" id="dUndo" hidden data-t="undo"></button><div id="dEmpty"><p data-t="dPick"></p><button class="btn pri" id="dAdd0" data-t="addPh"></button></div></div>
   <aside id="dPanel">
    <div class="ps">
     <div class="ph"><h2 class="disp" data-t="dump"></h2><span id="dCount"></span></div>
@@ -510,7 +517,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.6 · 14 dez',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.7 · 14 dez',dRemoved:'Foto removida.',dDel:'Apagar foto',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1484,12 +1491,16 @@ function renderDump(cv){
 const dc=$('#dc'),dView=$('#dView');
 function dFit(){if(S.stage!=='dump')return;const G=DG[D.fmt],r=dView.getBoundingClientRect(),pad=isMobile?10:24;const k=Math.max(0.05,Math.min((r.width-2*pad)/G.W,(r.height-2*pad)/G.H));dc.style.width=G.W*k+'px';dc.style.height=G.H*k+'px';dSelBox();}
 new ResizeObserver(dFit).observe(dView);
-function dSelBox(){const s=$('#dSel'),cl=D.cells.find(c=>c.k==='P'&&c.pi===D.sel);if(!cl||S.stage!=='dump'){s.style.display='none';return;}const r=dc.getBoundingClientRect(),v=dView.getBoundingClientRect(),k=r.width/DG[D.fmt].W;s.style.display='block';s.style.left=(r.left-v.left+cl.x*k)+'px';s.style.top=(r.top-v.top+cl.y*k)+'px';s.style.width=cl.w*k+'px';s.style.height=cl.h*k+'px';}
+function dSelBox(){const s=$('#dSel'),tb=$('#dTool'),cl=D.cells.find(c=>c.k==='P'&&c.pi===D.sel);if(!cl||S.stage!=='dump'||!D.ph[D.sel]){s.style.display='none';tb.hidden=true;return;}const r=dc.getBoundingClientRect(),v=dView.getBoundingClientRect(),k=r.width/DG[D.fmt].W;s.style.display='block';s.style.left=(r.left-v.left+cl.x*k)+'px';s.style.top=(r.top-v.top+cl.y*k)+'px';s.style.width=cl.w*k+'px';s.style.height=cl.h*k+'px';
+ const n=D.ph.length;$('#dTL').disabled=D.sel<=0;$('#dTR').disabled=D.sel>=n-1;tb.hidden=false;
+ const TW=136,TH=48,cx=r.left-v.left+(cl.x+cl.w/2)*k,top=r.top-v.top+cl.y*k,bot=top+cl.h*k;
+ let ty=bot+8;if(ty+TH>v.height-6)ty=top-TH-8;if(ty<6)ty=Math.max(6,Math.min(v.height-TH-6,bot-TH-6));
+ tb.style.left=Math.max(6,Math.min(v.width-TW-6,cx-TW/2))+'px';tb.style.top=ty+'px';}
 let dRaf=0;function dDraw(){cancelAnimationFrame(dRaf);dRaf=requestAnimationFrame(()=>{renderDump(dc);dFit();});}
 function dThumb(p){const c=document.createElement('canvas');c.width=60;c.height=80;const x=c.getContext('2d');const s=Math.max(60/p.w,80/p.h);x.imageSmoothingQuality='high';x.drawImage(p.c,(60-p.w*s)/2,(80-p.h*s)/2,p.w*s,p.h*s);return c;}
 function dUI(){
  const n=D.ph.length;$('#dCount').textContent=T.dCount(n);
- const l=$('#dList');l.innerHTML='';D.ph.forEach((p,i)=>{const b=document.createElement('button');b.className=i===D.sel?'on':'';b.title=p.name;b.setAttribute('aria-label',T.dPh(i+1));b.appendChild(p.th||(p.th=dThumb(p)));const t=document.createElement('i');t.textContent=i+1;b.appendChild(t);b.onclick=()=>{D.sel=i;dUI();dSelBox();};l.appendChild(b);});
+ const l=$('#dList');l.innerHTML='';D.ph.forEach((p,i)=>{const b=document.createElement('button');b.className=i===D.sel?'on':'';b.title=p.name;b.setAttribute('aria-label',T.dPh(i+1));b.appendChild(p.th||(p.th=dThumb(p)));const t=document.createElement('i');t.textContent=i+1;b.appendChild(t);const x=document.createElement('b');x.className='x';x.textContent='×';x.setAttribute('role','button');x.setAttribute('aria-label',T.dDel+' '+(i+1));x.onclick=e=>{e.stopPropagation();dRemoveAt(i);};b.appendChild(x);b.onclick=()=>{D.sel=i;dUI();dSelBox();};l.appendChild(b);});
  $('#dAdd').disabled=n>=DMAX;$('#dAdd').textContent=n>=DMAX?T.dMaxB:n?T.addN(DMAX-n):T.addPh;$('#dEmpty').hidden=n>0;const bg=$('#dBadge');bg.hidden=!n;bg.textContent=n+'/13';bg.classList.toggle('full',n>=DMAX);
  $('#dNote').textContent=(n<DMIN?(n?T.dNeed(DMIN-n):T.dPick):n>=DMAX?T.dMax:T.dMore(DMAX-n))+(D.over?T.dLeft(D.over):'');
  $('#dExp').disabled=n<DMIN;$('#dPrev').disabled=n<DMIN;$('#bExp').disabled=n<DMIN;
@@ -1574,7 +1585,15 @@ $('#dF').onchange=async()=>{D.f=$('#dF').value;$('#dISl').hidden=!D.f;await dGra
 (()=>{const di=$('#dI');let t=null;di.addEventListener('input',()=>{D.I=+di.value;$('#dIo').textContent=di.value;setF(di);clearTimeout(t);t=setTimeout(async()=>{await dGrade();dDraw();},220);});})();
 function dMove(d){const i=D.sel,j=i+d;if(i<0||j<0||j>=D.ph.length)return;[D.ph[i],D.ph[j]]=[D.ph[j],D.ph[i]];D.sel=j;dUI();dDraw();}
 $('#dLft').onclick=()=>dMove(-1);$('#dRgt').onclick=()=>dMove(1);
-$('#dRem').onclick=()=>{if(D.sel<0)return;D.over=0;const p=D.ph.splice(D.sel,1)[0];if(p){p.c.width=p.c.height=1;p.id=null;if(p.th)p.th.width=p.th.height=1;}D.sel=Math.min(D.sel,D.ph.length-1);dUI();dDraw();};
+let dLast=null,dUndoT=null;
+function dDrop(q){if(q&&q.p){const p=q.p;p.c.width=p.c.height=1;p.id=null;if(p.th)p.th.width=p.th.height=1;}}
+function dRemoveAt(i){if(i<0||i>=D.ph.length)return;D.over=0;dDrop(dLast);const p=D.ph.splice(i,1)[0];dLast={p,i};
+ if(D.sel>i||D.sel>=D.ph.length)D.sel--;if(D.sel<0&&D.ph.length)D.sel=0;dUI();dDraw();
+ const u=$('#dUndo');u.hidden=false;clearTimeout(dUndoT);dUndoT=setTimeout(()=>{u.hidden=true;dDrop(dLast);dLast=null;},6000);toast(T.dRemoved);}
+$('#dUndo').onclick=()=>{if(!dLast)return;clearTimeout(dUndoT);$('#dUndo').hidden=true;const {p,i}=dLast;dLast=null;if(D.ph.length>=DMAX){dDrop({p});return;}D.ph.splice(Math.min(i,D.ph.length),0,p);D.sel=Math.min(i,D.ph.length-1);dUI();dDraw();};
+$('#dRem').onclick=()=>{if(D.sel>=0)dRemoveAt(D.sel);};
+$('#dTD').onclick=()=>{if(D.sel>=0)dRemoveAt(D.sel);};
+$('#dTL').onclick=()=>dMove(-1);$('#dTR').onclick=()=>dMove(1);
 $('#dCen').onclick=()=>{const p=D.ph[D.sel];if(!p)return;p.x=p.y=0.5;p.z=1;dUI();dDraw();};
 (()=>{const z=$('#dZ');z.addEventListener('input',()=>{const p=D.ph[D.sel];if(!p)return;p.z=+z.value/100;$('#dZo').textContent=z.value+'%';setF(z);dDraw();});})();
 (()=>{let drag=null;
