@@ -510,7 +510,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.5 · 14 dez',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.6 · 14 dez',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1513,35 +1513,48 @@ function dPixels(src,w0,h0,w,h){let s2=src,sw=w0,sh=h0;const tmp=[];
  while(sw/2>w*1.4){const c=document.createElement('canvas');c.width=Math.round(sw/2);c.height=Math.round(sh/2);const x=ctxOr(c);x.imageSmoothingQuality='high';x.drawImage(s2,0,0,c.width,c.height);s2=c;sw=c.width;sh=c.height;tmp.push(c);}
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=ctxOr(c,{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s2,0,0,w,h);
  const id=x.getImageData(0,0,w,h);c.width=c.height=1;tmp.forEach(t=>t.width=t.height=1);return id;}
-async function dLoad(f){
- const bytes=await f.arrayBuffer();
+/* Rápido: o aparelho decodifica já reduzido (createImageBitmap, fora da tela principal).
+   Se o aparelho ignorar a rotação da foto ou devolver em branco, cai no caminho da foto única. */
+function dHead(url){return new Promise(r=>{const img=new Image();let ok=0;const go=()=>{if(!ok){ok=1;r(img);}};img.onload=go;img.onerror=()=>{if(!ok){ok=1;r(null);}};img.src=url;if(img.decode)img.decode().then(go,()=>{});});}
+async function dLoad(f,pre){
+ const bytes=await (pre||f.arrayBuffer());
  const blob=new Blob([bytes],{type:f.type||'image/jpeg'});
- const url=URL.createObjectURL(blob),img=new Image();img.src=url;
+ const url=URL.createObjectURL(blob);let img=null;
  try{
-  let ok=true;try{await img.decode();}catch(e){ok=await new Promise(r=>{if(img.complete)return r(img.naturalWidth>0);img.onload=()=>r(true);img.onerror=()=>r(false);});}
-  if(!ok||!img.naturalWidth)return null;
+  img=await dHead(url);if(!img||!img.naturalWidth)return null;
   const w0=img.naturalWidth,h0=img.naturalHeight,k=Math.min(1,DLONG/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
-  let id=dPixels(img,w0,h0,w,h);
-  if(dBlankId(id)){await new Promise(r=>setTimeout(r,250));id=dPixels(img,w0,h0,w,h);}
-  if(dBlankId(id)&&window.createImageBitmap){try{const bm=await createImageBitmap(blob);id=dPixels(bm,bm.width,bm.height,w,h);bm.close&&bm.close();}catch(e){}}
-  if(dBlankId(id))throw new Error(T.dBlank);
+  let id=null;
+  if(window.createImageBitmap){try{
+   const rw=Math.min(w0,w*2),rh=Math.min(h0,h*2);
+   const bm=await createImageBitmap(blob,{resizeWidth:rw,resizeHeight:rh,resizeQuality:'high'});
+   /* mesma proporção que a foto girada corretamente? senão o aparelho ignorou a rotação */
+   if(Math.abs(bm.width/bm.height-w0/h0)<0.02){const t=dPixels(bm,bm.width,bm.height,w,h);if(!dBlankId(t))id=t;}
+   bm.close&&bm.close();}catch(e){}}
+  if(!id){
+   try{await img.decode();}catch(e){}
+   id=dPixels(img,w0,h0,w,h);
+   if(dBlankId(id)){await new Promise(r=>setTimeout(r,250));id=dPixels(img,w0,h0,w,h);}
+   if(dBlankId(id)&&window.createImageBitmap){try{const bm=await createImageBitmap(blob);id=dPixels(bm,bm.width,bm.height,w,h);bm.close&&bm.close();}catch(e){}}
+   if(dBlankId(id))throw new Error(T.dBlank);
+  }
   const c=document.createElement('canvas');c.width=w;c.height=h;ctxOr(c,{willReadFrequently:true}).putImageData(id,0,0);
   const p={name:f.name||'foto',w,h,c,id,z:1,x:0.5,y:0.5,gk:null};p.th=dThumb(p);return p;
- }finally{URL.revokeObjectURL(url);img.onload=img.onerror=null;}
+ }finally{URL.revokeObjectURL(url);if(img){img.onload=img.onerror=null;img.src='';}}
 }
 async function dAddFiles(fs){
  fs=fs.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name));
  if(!fs.length){toast(T.noImgs);return;}
  const room=DMAX-D.ph.length;if(room<=0){toast(T.dFull);return;}
  D.over=fs.length>room?fs.length-room:0;
- const take=fs.slice(0,room);let bad=0,err=null;
+ const take=fs.slice(0,room);let bad=0,err=null,nxt=null;
  try{
   await withBusy(T.dLoading(1,take.length),async()=>{for(let i=0;i<take.length;i++){
-   $('#busyT')&&($('#busyT').textContent=T.dLoading(i+1,take.length));
-   let p=null;try{p=await dLoad(take[i]);}catch(e){err=e;}
+   $('#busyT')&&($('#busyT').textContent=T.dLoading(i+1,take.length));$('#dNote').textContent=T.dLoading(i+1,take.length)+'…';
+   const cur=nxt||take[i].arrayBuffer();nxt=i+1<take.length?take[i+1].arrayBuffer():null;cur.catch(()=>{});nxt&&nxt.catch(()=>{});
+   let p=null;try{p=await dLoad(take[i],cur);}catch(e){err=e;}
    if(p){D.ph.push(p);if(D.sel<0)D.sel=0;dUI();dDraw();}else bad++;
    if(err&&err.message===T.dMem)break;
-   await new Promise(r=>setTimeout(r,30));}});
+   await new Promise(r=>setTimeout(r,0));}});
   if(D.f)await dGrade();
  }catch(e){err=e;}
  finally{if(D.sel<0&&D.ph.length)D.sel=0;dUI();dDraw();}
