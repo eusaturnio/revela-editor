@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.5">
+<meta name="revela-ver" content="2.6">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -422,7 +422,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
   <button class="ib" id="bUndo" data-ta="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="ib" id="bRedo" data-ta="redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   <button class="ib" id="bCmp" data-ta="cmp" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 2v20"/></svg></button>
-  <button class="ib" id="bExp" data-ta="exp" disabled><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></button>
+  <button class="ib" id="bExp" data-ta="exp" disabled><svg viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 15v4.5h15V15"/></svg></button>
   <button class="ib" id="bSave" hidden disabled aria-label="Salvar como filtro" title="Salvar como filtro"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/><path d="M12 7.5v6M9 10.5h6"/></svg></button>
   <button class="ib" id="bStar" hidden aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button>
  </div>
@@ -568,7 +568,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
 </div>
 <div class="ov" id="ovExp" role="dialog" aria-modal="true" aria-labelledby="exT">
  <div class="sheet">
-  <h3 id="exT" data-t="export"></h3>
+  <h3 id="exT" data-t="dlT"></h3>
   <p class="sub" id="exSub"></p>
   <div class="fl" data-t="format"></div>
   <div class="seg" id="exFmt"><button data-v="jpeg" class="on">JPG</button><button data-v="png">PNG</button></div>
@@ -576,7 +576,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
   <div id="exSzW"><div class="fl" data-t="size"></div>
   <div class="seg" id="exSz"><button data-v="1" class="on" data-t="orig"></button><button data-v="2">2x</button><button data-v="4">4x</button></div></div>
   <div class="note" id="exDim"></div>
-  <div class="acts"><button class="btn" id="exCancel" data-t="cancel"></button><button class="btn pri" id="exGo" data-t="save"></button></div>
+  <div class="acts"><button class="btn" id="exCancel" data-t="cancel"></button><button class="btn pri" id="exGo" data-t="dl"></button></div>
  </div>
 </div>
 <div class="ov" id="ovImg" role="dialog" aria-modal="true" aria-labelledby="imT">
@@ -617,7 +617,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
 <script>
 /* ===== Textos da interface (um só lugar, pronto para tradução) ===== */
 const T={
- home:'Início',lvTap:'toque de novo para ajustar o nível',leaveT:'Sair desta edição?',leaveM:'Se voltar ao início, esta edição será apagada e não dá para continuar depois.',leaveDT:'Sair deste dump?',leaveDM:'Se voltar ao início, as fotos e o layout deste dump serão apagados.',leaveYes:'Sair e descartar',leaveNo:'Continuar editando',mFil:'Filtros',mTool:'Ferramentas',cFav:'Favoritos',cPop:'Populares',cKod:'Kodak',cFuj:'Fuji',cQte:'Quentes',cFri:'Frios',cViv:'Vivas',cDes:'Desbotados',cPb:'P&B',cMy:'Meus',tAll:'Todas',tLuz:'Luz',tCor:'Cor',tEfe:'Efeitos',noneS:'Sem',favEmpty:'Toque na estrela de um filtro para ele aparecer aqui.',myEmpty:'Os filtros que você salvar aparecem aqui.',steps:'Etapas',newT:'Nova foto',undo:'Desfazer',redo:'Refazer',cmp:'Antes e depois',exp:'Exportar',prev:'Mover para trás',next:'Mover para frente',name:'Nome',
+ home:'Início',lvTap:'toque de novo para ajustar o nível',leaveT:'Sair desta edição?',leaveM:'Se voltar ao início, esta edição será apagada e não dá para continuar depois.',leaveDT:'Sair deste dump?',leaveDM:'Se voltar ao início, as fotos e o layout deste dump serão apagados.',leaveYes:'Sair e descartar',leaveNo:'Continuar editando',dlT:'Baixar foto',dl:'Baixar',mFil:'Filtros',mTool:'Ferramentas',cFav:'Favoritos',cPop:'Populares',cKod:'Kodak',cFuj:'Fuji',cQte:'Quentes',cFri:'Frios',cViv:'Vivas',cDes:'Desbotados',cPb:'P&B',cMy:'Meus',tAll:'Todas',tLuz:'Luz',tCor:'Cor',tEfe:'Efeitos',noneS:'Sem',favEmpty:'Toque na estrela de um filtro para ele aparecer aqui.',myEmpty:'Os filtros que você salvar aparecem aqui.',steps:'Etapas',newT:'Nova foto',undo:'Desfazer',redo:'Refazer',cmp:'Antes e depois',exp:'Baixar',prev:'Mover para trás',next:'Mover para frente',name:'Nome',
  dump:'Dump do mês',sEnh:'Melhorar',sFil:'Filtros',sBrd:'Bordas',new:'Nova',homeLab:'Editor de fotos',
  cEnh:'Melhorar',cEnhS:'Ruído, nitidez, luz, cor',cEdit:'Editar',cEditS:'Filtros, grão, bordas',cDump:'Dump do mês',cDumpS:'Mosaico, calendário ou frase, 1:1 ou 9:16',
  backPhoto:'Voltar à foto',backDump:'Voltar ao dump',local:'(Tudo fica no seu aparelho)',
@@ -651,7 +651,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.5 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.6 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1502,8 +1502,7 @@ document.addEventListener('keyup',e=>{if(e.key==='\\')viewer.classList.remove('h
 /* ---------- exportar ---------- */
 const EX={fmt:'jpeg',q:92,f:1};
 function openExport(){
- if(S.stage==='dump'&&!$('#ovDump').classList.contains('on')){openPrev();return;}
- if(S.stage==='dump'){if(!dReady())return;$('#exSzW').hidden=true;$('#exSub').textContent=CAL()?T.exCal:FRA()?T.exFra(D.ph.length):T.exDump(D.ph.length);syncEx();$('#ovExp').classList.add('on');$('#exGo').focus();return;}
+  if(S.stage==='dump'){if(!dReady())return;$('#exSzW').hidden=true;$('#exSub').textContent=CAL()?T.exCal:FRA()?T.exFra(D.ph.length):T.exDump(D.ph.length);syncEx();$('#ovExp').classList.add('on');$('#exGo').focus();return;}
  if(!S.loaded)return;$('#exSzW').hidden=false;
  const fil=S.stage!=='enhance';EX.f=S.P.on.up?S.P.up:1;if(!upCap(EX.f))EX.f=1;
  const p=fil&&S.F.id&&FBY[S.F.id]?FBY[S.F.id].n:null;
