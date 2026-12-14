@@ -292,7 +292,7 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
    <div class="pv" id="pFil" hidden>
     <div class="ps">
      <div class="ph"><h2 class="disp" data-t="sFil"></h2></div>
-     <div class="tabs"><button data-c="pin" class="on">Filmes Crux</button><button data-c="can">Filmes Orion</button><button data-c="fav" data-t="favs"></button></div>
+     <div class="tabs"><button data-c="pin" class="on">Filmes Crux</button><button data-c="can">Filmes Orion</button><button data-c="fav" data-t="favs"></button><button data-c="brd" data-t="sBrd"></button><button data-c="adj" data-t="adj"></button></div>
      <div class="fsel" id="fsel">
       <div class="th"><span class="nm" id="fName"></span><button class="star" id="fFav" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button><button class="lnk" id="fNone" data-t="remove"></button></div>
       <div class="th" id="myRow" hidden><button class="lnk" id="fRen" data-t="rename"></button><button class="lnk" id="fDel" data-t="delete"></button></div>
@@ -300,17 +300,17 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
       <div class="sl" id="fISl"><label for="fI" data-t="intensity"></label><output id="fIo">80</output><input type="range" id="fI" min="0" max="100" value="80"></div>
      </div>
      <div class="fg" id="fg"></div>
-     <details class="fine" id="fine"><summary data-t="fine"></summary><div class="in" id="fineIn"></div></details>
+     <div id="fine" hidden><div class="in" id="fineIn"></div></div>
      <button class="btn w" id="bMk" style="margin-top:var(--s4)" data-t="mkF"></button>
     </div>
     <div class="pf">
      <div class="row2"><button class="btn" id="bBack" data-t="back"></button><button class="btn pri" id="bExp2" data-t="export"></button></div>
-     <button class="btn w go" id="bGoB" data-t="sBrd"></button>
     </div>
    </div>
    <div class="pv" id="pBrd" hidden>
     <div class="ps">
-     <div class="ph"><h2 class="disp" data-t="sBrd"></h2></div>
+     <div class="ph"><h2 class="disp" data-t="sFil"></h2></div>
+     <div class="tabs"><button data-c="pin">Filmes Crux</button><button data-c="can">Filmes Orion</button><button data-c="fav" data-t="favs"></button><button data-c="brd" class="on" data-t="sBrd"></button><button data-c="adj" data-t="adj"></button></div>
      <div class="fsel" id="bSet">
       <div class="th"><span class="nm" id="bName"></span><button class="lnk" id="bRen" data-t="rename" hidden></button><button class="lnk" id="bDel" data-t="delete" hidden></button><button class="lnk" id="bNone" data-t="remove" hidden></button></div>
       <div id="bOpts" hidden>
@@ -414,7 +414,7 @@ const T={
  backPhoto:'Voltar à foto',backDump:'Voltar ao dump',local:'(Tudo fica no seu aparelho)',
  before:'Antes',after:'Depois',hold:'Segure para ver o original',
  auto:'Automático',reset:'Zerar',versions:'Versões',saveV:'Salvar versão',save:'Salvar',skip:'Pular para os filtros',
- favs:'Favoritos',remove:'Remover',rename:'Renomear',delete:'Excluir',grain:'Grão',gOff:'Sem',gFino:'Fino',gMedio:'Médio',gGrosso:'Grosso',
+ favs:'Favoritos',adj:'Ajustes',remove:'Remover',rename:'Renomear',delete:'Excluir',grain:'Grão',gOff:'Sem',gFino:'Fino',gMedio:'Médio',gGrosso:'Grosso',
  strength:'Força',intensity:'Intensidade',fine:'Ajustes finos',mkF:'Salvar como filtro',back:'Voltar',export:'Exportar',
  bCol:'Cor',bTh:'Espessura',bSides:'Cada lado',bShape:'Formato',eReto:'Reta',eRound:'Arredondada',eSelo:'Selo',bRad:'Cantos',bBg:'Fundo',bBgT:'Transparente (PNG)',
  bTx:'Texto lateral',bN:'Número',bM:'Marcas',bTc:'Cor do texto',mkB:'Criar borda',mkB2:'Salvar como borda',
@@ -1052,11 +1052,11 @@ $('#bBack').onclick=()=>setStage('enhance');
 const FINE=[{p:'exp',l:'Exposição',a:-100,b:100,d:100,u:' EV'},{p:'con',l:'Contraste',a:-100,b:100},{p:'temp',l:'Temperatura',a:-100,b:100},{p:'tint',l:'Matiz',a:-100,b:100},{p:'sat',l:'Saturação',a:-100,b:100},{p:'hi',l:'Realces',a:-100,b:100},{p:'sh',l:'Sombras',a:-100,b:100},{p:'wh',l:'Brancos',a:-100,b:100},{p:'bl',l:'Pretos',a:-100,b:100}];
 const thumbCv={};
 function renderFil(){
- const F=S.F;$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===F.cat));
- if(F.cat==='my')F.cat='fav';
+ const F=S.F;if(F.cat==='my')F.cat='fav';$$('#pFil .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.c===F.cat));
+ const adj=F.cat==='adj',lite=adj||F.cat==='fav';$('#fg').hidden=adj;$('#fine').hidden=!adj;$('#fsel .gr').hidden=lite;$('#fISl').hidden=lite;
  const g=$('#fg');g.innerHTML='';const head=t=>{const h=document.createElement('h3');h.className='fh';h.textContent=t;g.appendChild(h);},note=t=>{const e=document.createElement('p');e.className='empty';e.textContent=t;g.appendChild(e);};
  const saved=[...PIN,...CAN].filter(f=>ST.favs.includes(f.id));
- const groups=F.cat==='pin'?[[null,PIN]]:F.cat==='can'?[[null,CAN]]:[[T.saved,saved,T.savedE],[T.mine,ST.my,T.mineE]];
+ const groups=adj?[]:F.cat==='pin'?[[null,PIN]]:F.cat==='can'?[[null,CAN]]:[[T.saved,saved,T.savedE],[T.mine,ST.my,T.mineE]];
  for(const [ttl,list,empty] of groups){if(ttl)head(ttl);if(!list.length&&empty)note(empty);
  for(const f of list){const b=document.createElement('button');b.className='ft'+(F.id===f.id?' on':'');b.dataset.id=f.id;const c=document.createElement('canvas');c.width=c.height=8;const sp=document.createElement('span');sp.textContent=f.n;b.append(c,sp);if(ST.favs.includes(f.id)){const v=document.createElement('i');v.className='fv';v.textContent='★';v.setAttribute('aria-label','favorito');b.appendChild(v);}b.onclick=()=>pickF(f.id);g.appendChild(b);thumbCv[f.id]=c;if(S.thumbs&&S.thumbs[f.id])paintThumb(f.id);}}
  const p=F.id&&FBY[F.id]?FBY[F.id]:null;$('#fName').textContent=p?p.n:T.noFilter;$('#fNone').hidden=!p;
@@ -1068,7 +1068,7 @@ function renderFil(){
 }
 function paintThumb(id){const c=thumbCv[id],t=S.thumbs&&S.thumbs[id];if(!c||!t)return;c.width=t.width;c.height=t.height;ctx2d(c).putImageData(t,0,0);}
 function pickF(id){const b=snap();S.F.id=id;const f=FBY[id];if(f&&f.gr){S.F.grT=f.gr.t;S.F.grA[f.gr.t]=f.gr.a;S.F.grAuto=false;}else if(f&&f.id.startsWith('my_')){if(S.F.grAuto)S.F.grT='off';}else autoGrain(f);commitHist(b);renderFil();reqGrade();}
-$$('.tabs button').forEach(b=>b.onclick=()=>{S.F.cat=b.dataset.c;renderFil();});
+$$('.tabs button').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==='brd'){if(S.stage!=='borders')goBorders();return;}S.F.cat=c;if(S.stage!=='filters')setStage('filters');renderFil();});
 $('#fNone').onclick=()=>{const b=snap();S.F.id=null;commitHist(b);renderFil();reqGrade();};
 (()=>{const fi=$('#fI');let before=null;const cap=()=>{if(before===null)before=snap();};fi.addEventListener('pointerdown',cap);fi.addEventListener('keydown',cap);fi.addEventListener('input',()=>{cap();S.F.I=+fi.value;$('#fIo').textContent=fi.value;setF(fi);reqGrade();});fi.addEventListener('change',()=>{commitHist(before);before=null;});})();
 function renderGrain(){const F=S.F;$$('#grSeg button').forEach(b=>{b.classList.toggle('on',b.dataset.g===F.grT);b.setAttribute('aria-pressed',String(b.dataset.g===F.grT));});const gi=$('#gA'),on=F.grT!=='off';$('#grSl').hidden=!on;if(on){gi.value=F.grA[F.grT];$('#gAo').textContent=F.grA[F.grT];setF(gi);}updMk();}
@@ -1322,7 +1322,7 @@ $('#bRen').onclick=async()=>{const o=S.B&&bdBy(S.B.id);if(!o||!o.id.startsWith('
 $('#bDel').onclick=async()=>{const o=S.B&&bdBy(S.B.id);if(!o||!o.id.startsWith('bd_'))return;if(!await ask(T.delFQ(o.n),T.delM,T.delete))return;ST.bd=ST.bd.filter(x=>x.id!==o.id);lsSave();const s0=snap();S.B=null;commitHist(s0);renderBrd();drawBrd();toast(T.bDel);};
 $('#bBack2').onclick=()=>setStage('filters');
 $('#bExp3').onclick=()=>openExport();
-$('#bGoB').onclick=()=>goBorders();
+
 
 /* ---------- tela inicial ---------- */
 let pickMode='enh';
