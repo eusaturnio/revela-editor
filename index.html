@@ -216,15 +216,9 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
 .ver{opacity:.55;font-style:normal;margin-top:4px}
 #dBadge{position:absolute;left:12px;top:12px;z-index:3;padding:6px 12px;border-radius:999px;background:rgba(12,13,15,.78);color:var(--ink);font-size:var(--t-s);letter-spacing:.04em;font-variant-numeric:tabular-nums;pointer-events:none}
 #dBadge.full{background:var(--acc);color:#0c0d0f}
-#dTool{position:absolute;z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,13,15,.9);box-shadow:0 4px 18px rgba(0,0,0,.45)}
-#dTool button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:17px;background:transparent;border:0;padding:0}
-#dTool button:disabled{opacity:.3}
-#dTool button.del{color:#ff8a7a}
-#dTool button:active{background:rgba(255,255,255,.12)}
 #dUndo{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);padding:9px 18px;border-radius:999px;background:var(--ink);color:#0c0d0f;font-size:var(--t-s);letter-spacing:.06em;text-transform:uppercase;border:0}
 .dl b.x{position:absolute;right:3px;top:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(12,13,15,.82);color:#fff;font-size:13px;line-height:1;font-weight:400;cursor:pointer}
 .tchips{display:none}
-#dTool .sep{width:1px;align-self:stretch;margin:8px 2px;background:rgba(255,255,255,.18)}
 @media(max-width:860px){
  #pEnh .ph,#dPanel .ph{display:none}
  #pEnh .ps{display:flex;flex-direction:column}
@@ -413,7 +407,7 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
   </aside>
  </section>
  <section id="dump" hidden>
-  <div id="dView"><canvas id="dc" width="1080" height="1080"></canvas><div id="dSel"></div><div id="dHint" data-t="dHint"></div><div id="dBadge" hidden></div><div id="dTool" hidden><button type="button" id="dTL" data-ta="prev">←</button><button type="button" id="dTR" data-ta="next">→</button><i class="sep"></i><button type="button" id="dTZo" data-ta="zOut">−</button><button type="button" id="dTZi" data-ta="zIn">+</button><button type="button" id="dTC" data-ta="center"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></button><i class="sep"></i><button type="button" id="dTD" class="del" data-ta="dDel"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7M10 11v5.5M14 11v5.5"/></svg></button></div><button type="button" id="dUndo" hidden data-t="undo"></button><div id="dEmpty"><p data-t="dPick"></p><button class="btn pri" id="dAdd0" data-t="addPh"></button></div></div>
+  <div id="dView"><canvas id="dc" width="1080" height="1080"></canvas><div id="dSel"></div><div id="dHint" data-t="dHint"></div><div id="dBadge" hidden></div><button type="button" id="dUndo" hidden data-t="undo"></button><div id="dEmpty"><p data-t="dPick"></p><button class="btn pri" id="dAdd0" data-t="addPh"></button></div></div>
   <aside id="dPanel">
    <div class="ps">
     <div class="ph"><h2 class="disp" data-t="dump"></h2><span id="dCount"></span></div>
@@ -423,9 +417,10 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
     <button class="btn w" id="dAdd" data-t="add"></button>
     <p class="note" id="dNote"></p>
     <div class="tool" id="dCrop" hidden>
-     <div class="th"><span class="nm" id="dSelN"></span><button class="ib" id="dLft" data-ta="prev">←</button><button class="ib" id="dRgt" data-ta="next">→</button></div>
+     <div class="th"><span class="nm" id="dSelN"></span></div>
      <div class="sl"><label for="dZ" data-t="zoom"></label><output id="dZo">100%</output><input type="range" id="dZ" min="100" max="300" value="100"></div>
      <div class="th"><button class="lnk" id="dCen" data-t="center"></button><button class="lnk" id="dRem" style="margin-left:auto" data-t="remove"></button></div>
+     <p class="note" data-t="dOrd"></p>
     </div>
     <div class="seg" id="dLang" style="margin-top:var(--s4)"><button data-v="pt" class="on">PT</button><button data-v="en">EN</button></div>
     <label class="tl" for="dMon" data-t="month"></label><select class="ti" id="dMon"></select>
@@ -535,7 +530,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.8 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 1.9 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1514,11 +1509,7 @@ function renderDump(cv){
 const dc=$('#dc'),dView=$('#dView');
 function dFit(){if(S.stage!=='dump')return;const G=DG[D.fmt],r=dView.getBoundingClientRect(),pad=isMobile?10:24;const k=Math.max(0.05,Math.min((r.width-2*pad)/G.W,(r.height-2*pad)/G.H));dc.style.width=G.W*k+'px';dc.style.height=G.H*k+'px';dSelBox();}
 new ResizeObserver(dFit).observe(dView);
-function dSelBox(){const s=$('#dSel'),tb=$('#dTool'),cl=D.cells.find(c=>c.k==='P'&&c.pi===D.sel);if(!cl||S.stage!=='dump'||!D.ph[D.sel]){s.style.display='none';tb.hidden=true;return;}const r=dc.getBoundingClientRect(),v=dView.getBoundingClientRect(),k=r.width/DG[D.fmt].W;s.style.display='block';s.style.left=(r.left-v.left+cl.x*k)+'px';s.style.top=(r.top-v.top+cl.y*k)+'px';s.style.width=cl.w*k+'px';s.style.height=cl.h*k+'px';
- const n=D.ph.length,pz=D.ph[D.sel].z;$('#dTL').disabled=D.sel<=0;$('#dTR').disabled=D.sel>=n-1;$('#dTZo').disabled=pz<=1;$('#dTZi').disabled=pz>=3;tb.hidden=false;
- const TW=tb.offsetWidth||300,TH=48,cx=r.left-v.left+(cl.x+cl.w/2)*k,top=r.top-v.top+cl.y*k,bot=top+cl.h*k;
- let ty=bot+8;if(ty+TH>v.height-6)ty=top-TH-8;if(ty<6)ty=Math.max(6,Math.min(v.height-TH-6,bot-TH-6));
- tb.style.left=Math.max(6,Math.min(v.width-TW-6,cx-TW/2))+'px';tb.style.top=ty+'px';}
+function dSelBox(){const s=$('#dSel'),cl=D.cells.find(c=>c.k==='P'&&c.pi===D.sel);if(!cl||S.stage!=='dump'||!D.ph[D.sel]){s.style.display='none';return;}const r=dc.getBoundingClientRect(),v=dView.getBoundingClientRect(),k=r.width/DG[D.fmt].W;s.style.display='block';s.style.left=(r.left-v.left+cl.x*k)+'px';s.style.top=(r.top-v.top+cl.y*k)+'px';s.style.width=cl.w*k+'px';s.style.height=cl.h*k+'px';}
 let dRaf=0;function dDraw(){cancelAnimationFrame(dRaf);dRaf=requestAnimationFrame(()=>{renderDump(dc);dFit();});}
 function dThumb(p){const c=document.createElement('canvas');c.width=60;c.height=80;const x=c.getContext('2d');const s=Math.max(60/p.w,80/p.h);x.imageSmoothingQuality='high';x.drawImage(p.c,(60-p.w*s)/2,(80-p.h*s)/2,p.w*s,p.h*s);return c;}
 function dUI(){
@@ -1528,7 +1519,7 @@ function dUI(){
  $('#dNote').textContent=(n<DMIN?(n?T.dNeed(DMIN-n):T.dPick):n>=DMAX?T.dMax:T.dMore(DMAX-n))+(D.over?T.dLeft(D.over):'');
  $('#dExp').disabled=n<DMIN;$('#dPrev').disabled=n<DMIN;$('#bExp').disabled=n<DMIN;
  const p=D.ph[D.sel];$('#dCrop').hidden=!p;
- if(p){$('#dSelN').textContent=T.dPhoto(D.sel+1,n);$('#dLft').disabled=D.sel===0;$('#dRgt').disabled=D.sel===n-1;const z=$('#dZ');z.value=Math.round(p.z*100);$('#dZo').textContent=z.value+'%';setF(z);}
+ if(p){$('#dSelN').textContent=T.dPhoto(D.sel+1,n);const z=$('#dZ');z.value=Math.round(p.z*100);$('#dZo').textContent=z.value+'%';setF(z);}
  $$('#dFmt button').forEach(b=>b.classList.toggle('on',b.dataset.v===D.fmt));$$('#dLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===D.lang));
  const ae=document.activeElement;[['#dT','t'],['#dC1','c1'],['#dC2','c2'],['#dTag','tag']].forEach(([q,k])=>{if(ae!==$(q))$(q).value=D[k];});
  const ms=$('#dMon');ms.innerHTML='';for(let i=0;i<13;i++){const dt=new Date(dNow.getFullYear(),dNow.getMonth()-i,1),o=document.createElement('option');o.value=dt.getFullYear()+'-'+dt.getMonth();o.textContent=DMO[D.lang][dt.getMonth()].charAt(0)+DMO[D.lang][dt.getMonth()].slice(1).toLowerCase()+(D.lang==='pt'?' de ':' ')+dt.getFullYear();ms.appendChild(o);}ms.value=D.yr+'-'+D.mon;
@@ -1607,7 +1598,7 @@ $('#dMon').onchange=()=>{const [y,m]=$('#dMon').value.split('-').map(Number);D.y
 $('#dF').onchange=async()=>{D.f=$('#dF').value;$('#dISl').hidden=!D.f;await dGrade();dDraw();};
 (()=>{const di=$('#dI');let t=null;di.addEventListener('input',()=>{D.I=+di.value;$('#dIo').textContent=di.value;setF(di);clearTimeout(t);t=setTimeout(async()=>{await dGrade();dDraw();},220);});})();
 function dMove(d){const i=D.sel,j=i+d;if(i<0||j<0||j>=D.ph.length)return;[D.ph[i],D.ph[j]]=[D.ph[j],D.ph[i]];D.sel=j;dUI();dDraw();}
-$('#dLft').onclick=()=>dMove(-1);$('#dRgt').onclick=()=>dMove(1);
+
 let dLast=null,dUndoT=null;
 function dDrop(q){if(q&&q.p){const p=q.p;p.c.width=p.c.height=1;p.id=null;if(p.th)p.th.width=p.th.height=1;}}
 function dRemoveAt(i){if(i<0||i>=D.ph.length)return;D.over=0;dDrop(dLast);const p=D.ph.splice(i,1)[0];dLast={p,i};
@@ -1615,11 +1606,7 @@ function dRemoveAt(i){if(i<0||i>=D.ph.length)return;D.over=0;dDrop(dLast);const 
  const u=$('#dUndo');u.hidden=false;clearTimeout(dUndoT);dUndoT=setTimeout(()=>{u.hidden=true;dDrop(dLast);dLast=null;},6000);toast(T.dRemoved);}
 $('#dUndo').onclick=()=>{if(!dLast)return;clearTimeout(dUndoT);$('#dUndo').hidden=true;const {p,i}=dLast;dLast=null;if(D.ph.length>=DMAX){dDrop({p});return;}D.ph.splice(Math.min(i,D.ph.length),0,p);D.sel=Math.min(i,D.ph.length-1);dUI();dDraw();};
 $('#dRem').onclick=()=>{if(D.sel>=0)dRemoveAt(D.sel);};
-$('#dTD').onclick=()=>{if(D.sel>=0)dRemoveAt(D.sel);};
-$('#dTL').onclick=()=>dMove(-1);$('#dTR').onclick=()=>dMove(1);
-function dZoomBy(f){const p=D.ph[D.sel];if(!p)return;p.z=Math.max(1,Math.min(3,Math.round(p.z*f*100)/100));dUI();dDraw();}
-$('#dTZi').onclick=()=>dZoomBy(1.15);$('#dTZo').onclick=()=>dZoomBy(1/1.15);$('#dTC').onclick=()=>$('#dCen').click();
-$('#dTZo').disabled=false;
+
 $('#dCen').onclick=()=>{const p=D.ph[D.sel];if(!p)return;p.x=p.y=0.5;p.z=1;dUI();dDraw();};
 (()=>{const z=$('#dZ');z.addEventListener('input',()=>{const p=D.ph[D.sel];if(!p)return;p.z=+z.value/100;$('#dZo').textContent=z.value+'%';setF(z);dDraw();});})();
 (()=>{let drag=null;
