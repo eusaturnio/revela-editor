@@ -342,6 +342,9 @@ select.ti option,select.ti optgroup{background:#000;color:var(--ink)}
 .fn0 span{display:flex;align-items:center;justify-content:center;background:var(--p3);color:var(--mut);text-align:center;padding:4px 3px;font-size:9px;line-height:1.2;height:calc(2.4em + 8px);box-sizing:border-box;text-transform:uppercase;letter-spacing:.03em}
 .fn0.on span{background:var(--ink);color:#0c0d0f}
 .fg .empty{width:240px;padding:10px 4px;white-space:normal;color:var(--mut);font-size:var(--t-s)}
+.fg .empty{grid-column:auto;align-self:center}
+.fg .fh{grid-column:auto;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center;margin:0!important;align-self:stretch;border-right:1px solid var(--line);padding:0 4px}
+.fg .fh:before{display:none}
 .tg{display:grid;grid-auto-flow:column;grid-auto-columns:78px;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 0 var(--s2)}
 .tg::-webkit-scrollbar{display:none}
 .tt{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px 8px;border-radius:var(--r);color:var(--mut);position:relative;min-height:74px}
