@@ -32,6 +32,6 @@ A aba **Filmes Lyra** traz 19 recriações de looks de filme que ficaram famosos
 | U4 | Sombras azul-esverdeadas com realces alaranjados |
 | B1 | Preto e branco com contraste |
 
-## Filmes Crux e Filmes Orion na versão 2.0
+## Força dos filmes
 
-Os presets das abas Crux e Orion ficaram cerca de 20% mais fortes (temperatura, matiz, contraste, saturação, gradação de cor e curvas). O contraste tem um limite para não estourar pele e altas luzes. Exposição e grão ficaram iguais. Filtros próprios salvos antes da 2.0 guardam os valores antigos e continuam com o mesmo visual.
+Na versão 2.0 os presets Crux e Orion ficaram cerca de 20% mais fortes. Na 2.1 todos os filmes ganharam mais 30% (Crux e Orion ficam 1,56 vez a força original e Lyra 1,3 vez), em temperatura, matiz, contraste, saturação, gradação de cor e curvas. Contraste e saturação têm teto para não estourar pele e altas luzes. Exposição e grão ficaram iguais. A intensidade começa em 100% e vai até 150%. Filtros próprios salvos antes guardam os valores com que foram salvos e continuam com o mesmo visual.
