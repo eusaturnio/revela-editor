@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.2">
+<meta name="revela-ver" content="2.3">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -398,6 +398,11 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
 .lvP{justify-self:center;display:inline-flex;align-items:center;gap:6px;max-width:100%;height:36px;padding:0 14px 0 18px;border-radius:999px;background:var(--ink);color:#0c0d0f;border:0;font-size:var(--t-s);letter-spacing:.02em}
 .lvP span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .lvP svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+
+/* 2.3: estrela na lateral, sem caixa de nome embaixo */
+#fsel>.th:not(#myRow){display:none}
+#bStar[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+#bStar[aria-pressed=true] svg{fill:currentColor}
 </style>
 </head>
 <body>
@@ -415,6 +420,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
   <button class="ib" id="bRedo" data-ta="redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   <button class="ib" id="bCmp" data-ta="cmp" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 2v20"/></svg></button>
   <button class="ib" id="bExp" data-ta="exp" disabled><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></button>
+  <button class="ib" id="bStar" hidden aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button>
  </div>
 </header>
 <main>
@@ -641,7 +647,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.2 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.3 · 14 dez',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -1230,7 +1236,7 @@ function moveSplit(e){const r=frame.getBoundingClientRect();S.split=Math.max(0,M
 /* ---------- etapas ---------- */
 function setStage(s){
  if(LV&&s!==S.stage)lvEnd(true);
- S.stage=s;document.body.dataset.stage=s;const ph=s==='enhance'||s==='filters'||s==='borders';
+ S.stage=s;{const st=document.getElementById('bStar');if(st&&s!=='filters')st.hidden=true;}document.body.dataset.stage=s;const ph=s==='enhance'||s==='filters'||s==='borders';
  $$('#steps button').forEach(b=>{b.classList.toggle('on',b.dataset.s===s);b.disabled=!S.loaded;});
  $('#steps').hidden=!ph;$('#dHead').hidden=s!=='dump';
  $('#import').hidden=s!=='import';$('#editor').hidden=!ph;$('#dump').hidden=s!=='dump';$('#bNew').hidden=!(S.loaded&&ph);
@@ -1398,15 +1404,15 @@ const FINE=[{p:'exp',l:'Exposição',a:-100,b:100,d:100,u:' EV'},{p:'con',l:'Con
 const thumbCv={};
 function renderFil(){
  const F=S.F;if(F.cat!=='adj'&&!FCATS.includes(F.cat))F.cat='pin';if(F.cat!=='adj')UI.film=F.cat;$$('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===F.cat));$$('#pFil .mbar button').forEach(b=>b.classList.toggle('on',b.dataset.c===(F.cat==='adj'?'adj':'fil')));
- const adj=F.cat==='adj',lite=true;$('#fg').hidden=adj;$('#fine').hidden=true;$('#fISl').hidden=lite;$('#fsel').hidden=adj;$('#cats').hidden=adj;$('#catRow').hidden=adj;$('#tcats').hidden=!adj;$('#tg').hidden=!adj;$('#bMk').hidden=false;if(adj)renderTiles();
+ const adj=F.cat==='adj',lite=true;$('#fg').hidden=adj;$('#fine').hidden=true;$('#fISl').hidden=lite;$('#fsel').hidden=adj||!(F.id&&F.id.startsWith('my_')&&FBY[F.id]);$('#cats').hidden=adj;$('#catRow').hidden=adj;$('#tcats').hidden=!adj;$('#tg').hidden=!adj;$('#bMk').hidden=false;if(adj)renderTiles();
  const g=$('#fg');g.innerHTML='';const head=t=>{const h=document.createElement('h3');h.className='fh';h.textContent=t;g.appendChild(h);},note=t=>{const e=document.createElement('p');e.className='empty';e.textContent=t;g.appendChild(e);};
  const groups=adj?[]:[[null,tabList(F.cat),F.cat==='fav'?T.favEmpty:F.cat==='my'?T.myEmpty:null]];
  if(!adj){const n0=document.createElement('button');n0.type='button';n0.className='fn0'+(F.id?'':' on');n0.setAttribute('aria-label',T.noFilter);n0.innerHTML='<i>—</i><span>'+T.noneS+'</span>';n0.onclick=()=>{if(S.F.id)$('#fNone').click();};g.appendChild(n0);}
  for(const [ttl,list,empty] of groups){if(ttl)head(ttl);if(!list.length&&empty)note(empty);
  for(const f of list){const b=document.createElement('button');b.className='ft'+(F.id===f.id?' on':'')+(ST.favs.includes(f.id)?' fav':'')+(f.id.startsWith('my_')?' mine':'');b.dataset.id=f.id;if(f.id.startsWith('my_'))b.title=T.mineT;const c=document.createElement('canvas');c.width=c.height=8;const sp=document.createElement('span');sp.textContent=f.n;b.append(c,sp);if(ST.favs.includes(f.id)){const v=document.createElement('i');v.className='fv';v.textContent='★';v.setAttribute('aria-label','favorito');b.appendChild(v);}if(F.id===f.id){const k=document.createElement('b');k.className='ftk';k.innerHTML=LVICO;b.appendChild(k);b.setAttribute('aria-label',f.n+', '+T.lvTap);}b.onclick=()=>{if(S.F.id===f.id)lvFil();else pickF(f.id);};g.appendChild(b);thumbCv[f.id]=c;if(S.thumbs&&S.thumbs[f.id])paintThumb(f.id);}}
- const p=F.id&&FBY[F.id]?FBY[F.id]:null;$('#fName').textContent=p?p.n:T.noFilter;{const fc=$('#fCur');fc.hidden=!p;fc.textContent=p?p.n:'';}$('#fNone').hidden=!p;
+ const p=F.id&&FBY[F.id]?FBY[F.id]:null;$('#fName').textContent=p?p.n:T.noFilter;{const fc=$('#fCur');fc.hidden=true;fc.textContent=p?p.n:'';}$('#fNone').hidden=!p;
  const fv=$('#fFav'),isF=!!p&&ST.favs.includes(p.id);fv.hidden=!p;fv.setAttribute('aria-pressed',String(isF));fv.title=isF?T.unfav:T.fav;fv.setAttribute('aria-label',fv.title);
- $('#myRow').hidden=!(p&&p.id.startsWith('my_'));
+ $('#myRow').hidden=!(p&&p.id.startsWith('my_'));{const st=$('#bStar');st.hidden=!p||S.stage!=='filters';st.setAttribute('aria-pressed',String(isF));st.setAttribute('aria-label',isF?T.unfav:T.fav);st.title=st.getAttribute('aria-label');}
  const fi=$('#fI');fi.value=F.I;$('#fIo').textContent=F.I;setF(fi);fi.disabled=!p;
  renderGrain();
  const fin=$('#fineIn');fin.innerHTML='';for(const s of FINE){const w=slider('f_'+s.p,s,F.fine[s.p],v=>{S.F.fine[s.p]=v;reqGrade();markTiles();});w.dataset.k=s.p;w.hidden=UI.tool!==s.p;fin.appendChild(w);}$('#grBox').hidden=UI.tool!=='grain';
@@ -1443,6 +1449,7 @@ function updMk(){const a=gradeArgs();$('#bMk').disabled=!(a.preset||ENG.finePara
 $$('#grSeg button').forEach(b=>b.onclick=()=>{const s0=snap();S.F.grT=b.dataset.g;S.F.grAuto=false;commitHist(s0);renderGrain();reqGrade();});
 (()=>{const gi=$('#gA');let before=null;const cap=()=>{if(before===null)before=snap();};gi.addEventListener('pointerdown',cap);gi.addEventListener('keydown',cap);gi.addEventListener('input',()=>{cap();const t=S.F.grT;if(t==='off')return;S.F.grA[t]=+gi.value;S.F.grAuto=false;$('#gAo').textContent=gi.value;setF(gi);reqGrade();});gi.addEventListener('change',()=>{commitHist(before);before=null;updMk();});})();
 function autoGrain(p){const F=S.F;if(!F.grAuto)return;const gv=p&&p.p&&p.p.grain;if(!gv){F.grT='off';return;}const t=gv<=12?'fino':gv<=22?'medio':'grosso';F.grT=t;F.grA[t]=Math.round(gv);}
+$('#bStar').onclick=()=>$('#fFav').click();
 $('#fFav').onclick=()=>{const id=S.F.id;if(!id||!FBY[id])return;const i=ST.favs.indexOf(id);if(i>=0)ST.favs.splice(i,1);else ST.favs.push(id);saveFavs();renderFil();toast(i>=0?T.favOff:T.favOn);};
 function nameDialog(title,msg,val){return new Promise(r=>{const ov=$('#ovName'),inp=$('#nmI');$('#nmT').textContent=title;$('#nmM').textContent=msg;inp.value=val||'';ov.classList.add('on');setTimeout(()=>{inp.focus();inp.select();},30);const done=v=>{ov.classList.remove('on');$('#nmF').onsubmit=null;$('#nmNo').onclick=null;r(v);};$('#nmF').onsubmit=e=>{e.preventDefault();const v=inp.value.replace(/\s+/g,' ').trim().slice(0,40);if(!v){inp.focus();return;}done(v);};$('#nmNo').onclick=()=>done(null);});}
 const uid=()=>'my_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
