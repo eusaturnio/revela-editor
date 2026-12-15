@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.12">
+<meta name="revela-ver" content="2.13">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -104,6 +104,7 @@ main{flex:1;min-height:0;display:flex}
 #tB{left:12px}#tA{right:12px}
 .cmp #handle,.cmp .tag{display:block}
 .holding #ca{visibility:hidden}
+#cs{visibility:hidden;pointer-events:none}#cs.on{visibility:visible}.holding #cs.on{visibility:hidden}
 #hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:var(--t-s);font-style:italic;color:var(--dim);white-space:nowrap;pointer-events:none}
 #busy{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line2);padding:7px 16px;border-radius:var(--pill);font-size:var(--t-xs);text-transform:uppercase;letter-spacing:.08em;display:none;align-items:center;gap:10px;white-space:nowrap;z-index:3}
 #busy.on{display:flex}
@@ -443,7 +444,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
  </section>
  <section id="editor" hidden>
   <div id="viewer">
-   <div id="frame"><canvas id="cb"></canvas><canvas id="ca"></canvas><div id="handle"></div><span class="tag" id="tB" data-t="before"></span><span class="tag" id="tA" data-t="after"></span></div>
+   <div id="frame"><canvas id="cb"></canvas><canvas id="ca"></canvas><canvas id="cs"></canvas><div id="handle"></div><span class="tag" id="tB" data-t="before"></span><span class="tag" id="tA" data-t="after"></span></div>
    <div id="busy"><i></i><span id="busyT"></span></div>
    <div id="hint" data-t="hold"></div>
   </div>
@@ -651,7 +652,7 @@ const T={
  dimB:' com borda',dimUp:', ampliada',dimRed:(w,h)=>', reduzida de '+w+' × '+h,dimIcc:'. Perfil de cor mantido.',
  noChange:'Sem mudanças: original salvo sem recompressão.',saved2:n=>'Salva: '+n,dlNo:'Download cancelado.',dlWait:'Aguarde e tente de novo.',dlBig:'Grande demais. Tente sem ampliação ou em JPG.',genFail:'Não consegui gerar a imagem.',
  dCount:n=>n+'/13',dNeed:k=>'Faltam '+k+'.',dPick:'Escolha de 5 a 13 fotos.',dMax:'Máximo 13.',dMore:k=>'Cabem mais '+k+'.',
- dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.12 · 15 dez',cred:'Filmes Andromeda: tabelas HaldCLUT de Pat David, licença CC BY-SA 4.0',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
+ dPhoto:(i,n)=>'Foto '+i+'/'+n,dPh:i=>'Foto '+i,noImgs:'Nenhuma imagem.',dFull:'Já tem 13 fotos.',dOnly:(a,b)=>'Entraram '+a+' de '+b+' (máximo 13).',dBad:n=>n+(n===1?' não abriu.':' não abriram.'),dLoading:(i,n)=>'Abrindo '+i+' de '+n,dErr:m=>'Não consegui abrir as fotos: '+m,dMem:'pouca memória. Tente menos fotos por vez.',ver:'Versão 2.13 · 15 dez',cred:'Filmes Andromeda: tabelas HaldCLUT de Pat David, licença CC BY-SA 4.0',zIn:'Aproximar',zOut:'Afastar',dRemoved:'Foto removida.',dDel:'Apagar foto',moS:'Qual modelo você quer?',mMos:'Mosaico',mMosS:'5 a 13 fotos com título e legendas',mCal:'Calendário',mFra:'Frase',mFraS:'5 a 13 fotos entre as palavras de uma frase',phrase:'Frase',shuffle:'Reorganizar',exFra:n=>'Frase, '+n+' fotos.',mCalS:'Uma foto por dia sobre uma foto de fundo',bgPh:'Foto de fundo',bgPick:'Escolher',bgSwap:'Trocar',replace:'Trocar foto',dDay:d=>'Dia '+d,addDays:'Adicionar fotos aos dias',calFull:'Todos os dias têm foto.',calNote:(a,n)=>a+' de '+n+' dias com foto. Toque num dia vazio para pôr uma foto.',calOrd:'Para mudar a foto de dia, abra a Prévia e toque no dia dela e depois no novo dia.',dayPick:d=>'Dia '+d+' escolhido. Toque no novo dia.',dayMoved:(a,b)=>'Foto do dia '+a+' foi para o dia '+b+'.',calHint:'Toque num dia para pôr uma foto',exCal:'Calendário do mês.',calNeed:'Escolha uma foto de fundo ou ponha fotos nos dias.',dOrd:'Para trocar a ordem, abra a Prévia e toque em duas fotos.',dBlank:'a foto veio em branco do aparelho',
  preview:'Prévia',edit:'Editar',swapHint:'Toque numa foto e depois em outra para trocar de lugar.',swapPick:n=>'Foto '+n+' escolhida. Toque onde ela vai.',swapped:(a,b)=>'Fotos '+a+' e '+b+' trocadas.',addPh:'Adicionar fotos',addN:k=>'Adicionar (até '+k+')',dMaxB:'Máximo de 13',dLeft:k=>' '+k+(k===1?' ficou de fora.':' ficaram de fora.'),
  fOn:'Aplicando o filtro…',fOff:'Tirando o filtro…',dGen:'Gerando o dump…'
 };
@@ -885,7 +886,7 @@ function WORKER(self,E,load,CVURL){
   switch(m.t){
    case 'luts':{for(const k in m.L)E.addLUT(k,m.L[k]);post({t:'res',id});break;}
    case 'load':{
-    st.full=img(m.full);st.prev=img(m.prev);st.thumb=img(m.thumb);st.sc=st.prev.w/st.full.w;st.cP={};st.cF={};st.base=null;st.baseKey=null;st.basePrev=null;st.enh=null;
+    st.full=img(m.full);st.prev=img(m.prev);st.thumb=img(m.thumb);st.sc=st.prev.w/st.full.w;st.cP={};st.cF={};st.hiK=null;st.hi=null;st.hiB=null;st.hiBK=null;st.cH={};st.base=null;st.baseKey=null;st.basePrev=null;st.enh=null;
     if(m.baseKey){st.baseKey=m.baseKey;st.base=m.base?img(m.base):st.full;st.basePrev=m.basePrev?new Uint8ClampedArray(m.basePrev):st.prev.data;st.baseThumb=E.downsample(st.basePrev,st.prev.w,st.prev.h,st.thumb.w,st.thumb.h);}
     const a=m.auto||E.analyze(st.prev,st.full);st.auto=a;
     post({t:'res',id,auto:a});break;}
@@ -908,6 +909,16 @@ function WORKER(self,E,load,CVURL){
     const L=E.buildLUT(m.preset,m.I,m.fine,33);const out=new Uint8ClampedArray(st.basePrev.length);E.applyLUT(st.basePrev,out,L,33);
     if(m.grain&&m.grain.a>0)E.grain(out,st.prev.w,st.prev.h,m.grain.a,Math.max(st.prev.w,st.prev.h),m.grain.t);
     post({t:'res',id,buf:out.buffer},[out.buffer]);break;}
+   case 'hi':{/* camada nítida: o mesmo resultado da prévia, mas no tamanho real da tela */
+    const hw=m.w,hh=m.h,sk=hw+'x'+hh;
+    if(st.hiK!==sk){st.hi={w:hw,h:hh,data:(hw===st.full.w&&hh===st.full.h)?st.full.data:E.downsample(st.full.data,st.full.w,st.full.h,hw,hh)};st.hiK=sk;st.hiBK=null;st.hiB=null;st.cH={};}
+    let src;
+    if(m.mode==='enh')src=m.P?E.enhance(st.hi,m.P,{cv,scale:hw/st.full.w,cache:st.cH}):st.hi.data;
+    else{const bk=(st.baseKey||'orig')+'|'+sk;if(st.hiBK!==bk){const b=st.base||st.full;st.hiB=(b===st.full||b.data===st.full.data)?st.hi.data:(b.w===hw&&b.h===hh?b.data:E.downsample(b.data,b.w,b.h,hw,hh));st.hiBK=bk;}src=st.hiB;
+     if(m.preset||E.fineParams(m.fine)){const L=E.buildLUT(m.preset,m.I,m.fine,33);const o=new Uint8ClampedArray(src.length);E.applyLUT(src,o,L,33);src=o;}}
+    const out=(src===st.hi.data||src===st.hiB||src===st.full.data||(st.base&&src===st.base.data))?cp(src):src;
+    if(m.grain&&m.grain.a>0)E.grain(out,hw,hh,m.grain.a,Math.max(hw,hh),m.grain.t);
+    post({t:'res',id,buf:out.buffer,w:hw,h:hh},[out.buffer]);break;}
    case 'thumbs':{
     const bufs=[];for(const p of m.list){const L=E.buildLUT(p,m.I,null,17);const o=new Uint8ClampedArray(st.baseThumb.length);E.applyLUT(st.baseThumb,o,L,17);bufs.push(o.buffer);}
     post({t:'res',id,bufs,w:st.thumb.w,h:st.thumb.h},bufs);break;}
@@ -1181,7 +1192,7 @@ function newCanvas(id){const old=$('#'+id),c=document.createElement('canvas');c.
 function ctx2d(c){return c.getContext('2d',S.space==='display-p3'?{colorSpace:'display-p3'}:undefined);}
 function bOn(){return (S.stage==='filters'||S.stage==='borders')&&S.B&&S.B.b?S.B.b:null;}
 function putB(c,id){const b=S.stage==='filters'?bOn():null;if(b&&id.width===S.pw&&id.height===S.ph){const t=document.createElement('canvas');t.width=id.width;t.height=id.height;ctx2d(t).putImageData(id,0,0);drawBorder(t,id.width,id.height,b,c,true);t.width=t.height=1;}else{c.width=id.width;c.height=id.height;ctx2d(c).putImageData(id,0,0);}}
-function drawA(id){const c=$('#ca');putB(c,id);S.vw=c.width;S.vh=c.height;if(typeof fit==='function'&&S.pw)fit();}
+function drawA(id){const c=$('#ca');putB(c,id);hiOff();S.vw=c.width;S.vh=c.height;if(typeof fit==='function'&&S.pw)fit();}
 function drawB(id){putB($('#cb'),id);}
 function setF(inp){const a=+inp.min,b=+inp.max,v=+inp.value;inp.style.setProperty('--f',((v-a)/(b-a)*100)+'%');}
 
@@ -1261,8 +1272,30 @@ async function openFile(f,mode){
 /* ---------- visualizador ---------- */
 const viewer=$('#viewer'),frame=$('#frame');
 function fit(){if(!S.pw)return;const bw=S.vw||S.pw,bh=S.vh||S.ph;{const zk=S.pw+'x'+S.ph+'/'+bw+'x'+bh;if(typeof Z!=='undefined'&&Z.key!==zk){Z.key=zk;zReset();}}const r=viewer.getBoundingClientRect(),pad=isMobile?8:24;const k=Math.min((r.width-2*pad)/bw,(r.height-2*pad)/bh);frame.style.width=Math.max(1,bw*k)+'px';frame.style.height=Math.max(1,bh*k)+'px';}
-const ro=new ResizeObserver(fit);ro.observe(viewer);
-function applySplit(){const ca=$('#ca');if(S.cmp){ca.style.clipPath='inset(0 0 0 '+S.split+'%)';$('#handle').style.left=S.split+'%';}else ca.style.clipPath='';frame.classList.toggle('cmp',S.cmp);$('#bCmp').classList.toggle('on',S.cmp);}
+const ro=new ResizeObserver(()=>{fit();hiSoon();});ro.observe(viewer);
+/* camada nítida: depois que a edição para, a foto é redesenhada na resolução real da tela (e do zoom) */
+let hiT=null,hiBusy=false;
+function hiOff(){const c=$('#cs');if(c)c.classList.remove('on');S.hiKey=null;hiSoon();}
+function hiSoon(ms){clearTimeout(hiT);hiT=setTimeout(reqHi,ms||350);}
+function hiTag(){if(!S.loaded)return null;const s=S.stage;
+ if(s==='enhance')return 'e'+keyP(S.P);
+ if(s==='filters')return S.basePrev&&S.gradeKey?'f'+JSON.stringify(gradeArgs())+S.baseKey+JSON.stringify(bOn()||null):null;
+ if(s==='borders')return S.gPrev?'b'+S.gPrevKey+JSON.stringify(S.B&&S.B.b||null):null;return null;}
+function hiDims(){if(!S.pw||!S.vw)return null;const fw=frame.offsetWidth;if(!fw)return null;
+ const dpr=devicePixelRatio||1,f=fw*dpr*Math.max(1,Z.k)/S.vw,L=Math.max(S.W,S.Hh),cap=S.stage==='enhance'?(isMobile?2048:3072):(isMobile?3072:4096);
+ const long=Math.min(L,cap,Math.ceil(Math.max(S.pw,S.ph)*f));if(long<=Math.max(S.pw,S.ph)*1.05)return null;
+ const k=long/L;return {w:Math.max(1,Math.round(S.W*k)),h:Math.max(1,Math.round(S.Hh*k))};}
+function reqHi(){
+ const tag=hiTag(),d=tag&&hiDims();if(!d)return;const key=tag+'@'+d.w+'x'+d.h;if(S.hiKey===key)return;
+ if(hiBusy||eBusy||gBusy||busyN||(typeof LV!=='undefined'&&LV)){hiSoon(400);return;}
+ hiBusy=true;const a=S.stage==='enhance'?{mode:'enh',P:keyP(S.P)==='orig'?null:S.P}:Object.assign({mode:'fil'},gradeArgs());a.w=d.w;a.h=d.h;
+ rpc('hi',a).then(r=>{if(hiTag()+'@'+d.w+'x'+d.h!==key)return;const cs=$('#cs');const im=mkImageData(r.buf,r.w,r.h);
+  const b=S.stage==='filters'?bOn():S.stage==='borders'?(S.B&&S.B.b):null;
+  if(b){const t=document.createElement('canvas');t.width=r.w;t.height=r.h;ctx2d(t).putImageData(im,0,0);drawBorder(t,r.w,r.h,b,cs,true);t.width=t.height=1;}
+  else{cs.width=r.w;cs.height=r.h;ctx2d(cs).putImageData(im,0,0);}
+  S.hiKey=key;cs.classList.add('on');}).catch(()=>{}).finally(()=>{hiBusy=false;if(hiTag()&&S.hiKey===null)hiSoon(200);});
+}
+function applySplit(){const ca=$('#ca'),cs=$('#cs');if(cs)cs.style.clipPath=S.cmp?'inset(0 0 0 '+S.split+'%)':'';if(S.cmp){ca.style.clipPath='inset(0 0 0 '+S.split+'%)';$('#handle').style.left=S.split+'%';}else ca.style.clipPath='';frame.classList.toggle('cmp',S.cmp);$('#bCmp').classList.toggle('on',S.cmp);}
 $('#bCmp').onclick=()=>{S.cmp=!S.cmp;applySplit();};
 let holdT=null,dragging=false;
 frame.addEventListener('pointerdown',e=>{if(!S.loaded)return;if(S.cmp){dragging=true;frame.setPointerCapture(e.pointerId);moveSplit(e);}else{holdT=setTimeout(()=>viewer.classList.add('holding'),120);}});
@@ -1273,7 +1306,7 @@ const endHold=()=>{dragging=false;clearTimeout(holdT);viewer.classList.remove('h
 var Z={k:1,x:0,y:0,key:''};const zPts=new Map();let zPin=null,zPan=null,zTap=0,zTapP=null;
 function zApply(){frame.style.transform='translate(-50%,-50%) translate('+Z.x+'px,'+Z.y+'px) scale('+Z.k+')';viewer.classList.toggle('zoomed',Z.k>1.01);}
 function zClamp(){if(Z.k<1.02){Z.k=1;Z.x=0;Z.y=0;return;}Z.k=Math.min(6,Z.k);const r=viewer.getBoundingClientRect(),fw=frame.offsetWidth*Z.k,fh=frame.offsetHeight*Z.k,mx=Math.max(0,(fw-r.width)/2+12),my=Math.max(0,(fh-r.height)/2+12);Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y));}
-function zReset(){Z.k=1;Z.x=0;Z.y=0;zApply();}
+function zReset(){Z.k=1;Z.x=0;Z.y=0;zApply();if(typeof hiSoon==='function')hiSoon(250);}
 function zAt(px,py,k){const r=viewer.getBoundingClientRect(),cx=px-r.left-r.width/2,cy=py-r.top-r.height/2,ux=(cx-Z.x)/Z.k,uy=(cy-Z.y)/Z.k;Z.k=Math.max(1,Math.min(6,k));Z.x=cx-ux*Z.k;Z.y=cy-uy*Z.k;zClamp();zApply();}
 function zStop(){clearTimeout(holdT);viewer.classList.remove('holding');dragging=false;}
 viewer.addEventListener('pointerdown',e=>{if(!S.loaded)return;zPts.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1284,7 +1317,7 @@ viewer.addEventListener('pointermove',e=>{if(!zPts.has(e.pointerId))return;zPts.
   const k=Math.max(1,Math.min(6,zPin.k*d/zPin.d)),cx0=zPin.mx-r.left-r.width/2,cy0=zPin.my-r.top-r.height/2,ux=(cx0-zPin.x)/zPin.k,uy=(cy0-zPin.y)/zPin.k;
   Z.k=k;Z.x=mx-r.left-r.width/2-ux*k;Z.y=my-r.top-r.height/2-uy*k;zClamp();zApply();e.preventDefault();return;}
  if(zPan){const dx=e.clientX-zPan.x,dy=e.clientY-zPan.y;if(!zPan.mv&&Math.hypot(dx,dy)>6){zPan.mv=true;zStop();}if(zPan.mv){Z.x=zPan.x0+dx;Z.y=zPan.y0+dy;zClamp();zApply();}}});
-const zUp=e=>{if(!zPts.has(e.pointerId))return;const one=zPts.size===1&&!zPin,moved=zPan&&zPan.mv;zPts.delete(e.pointerId);if(zPts.size<2)zPin=null;if(!zPts.size){zPan=null;if(Z.k<1.02)zReset();}
+const zUp=e=>{if(!zPts.has(e.pointerId))return;const one=zPts.size===1&&!zPin,moved=zPan&&zPan.mv;zPts.delete(e.pointerId);if(zPts.size<2)zPin=null;if(!zPts.size){zPan=null;if(Z.k<1.02)zReset();hiSoon(250);}
  if(one&&!moved&&!S.cmp&&e.type==='pointerup'){const t=Date.now();if(t-zTap<320&&zTapP&&Math.hypot(e.clientX-zTapP.x,e.clientY-zTapP.y)<30){zStop();if(Z.k>1.01)zReset();else zAt(e.clientX,e.clientY,2.5);zTap=0;}else{zTap=t;zTapP={x:e.clientX,y:e.clientY};}}};
 ['pointerup','pointercancel'].forEach(t=>viewer.addEventListener(t,zUp));
 viewer.addEventListener('wheel',e=>{if(!S.loaded||!e.ctrlKey)return;e.preventDefault();zAt(e.clientX,e.clientY,Z.k*Math.exp(-e.deltaY*0.01));},{passive:false});
@@ -1705,7 +1738,7 @@ async function goBorders(){
  setStage('borders');renderBrd();drawBrd();
 }
 function drawBrd(){
- if(S.stage!=='borders'||!S.gPrev)return;const b=S.B&&S.B.b;
+ if(S.stage!=='borders'||!S.gPrev)return;hiOff();const b=S.B&&S.B.b;
  if(!b){drawA(S.gPrev);drawB(S.gPrev);S.vw=S.pw;S.vh=S.ph;}
  else{const ca=$('#ca'),cb=$('#cb');drawBorder(gCanvas(),S.pw,S.ph,b,ca,true);cb.width=ca.width;cb.height=ca.height;ctx2d(cb).drawImage(ca,0,0);S.vw=ca.width;S.vh=ca.height;}
  fit();
