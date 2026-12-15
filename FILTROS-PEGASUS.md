@@ -9,3 +9,6 @@ A prévia do 2Shoot sem assinatura tem a marca d'água grande no meio e o aviso 
 | 400 Frontier | Legends | 2,7 | 6,6 |
 | F 200 | Legends | 2,5 | 6,0 |
 | Contax G2 | Legends | 2,0 | 7,5 |
+| K 400 I | Legends | 2,0 | 5,1 |
+| Noritsu | Legends | 2,4 | 18,9 |
+| Reala | FJ X | 2,6 | 8,7 |
