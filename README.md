@@ -5,7 +5,7 @@ Editor de fotos que roda no navegador, no celular e no computador. Tudo é proce
 ## O que ele faz
 
 - **Melhorar:** ruído, nitidez, contraste local (CLAHE), luz, sombras e realces, balanço de branco, cor e ampliação 2x ou 4x (Lanczos). Modo automático, intensidade e liga/desliga por ferramenta, antes e depois, desfazer e refazer, versões.
-- **Editar:** filtros de gradação de cor estilo filme (Filmes Crux e Filmes Orion), grão fino, médio ou grosso, ajustes finos, favoritos e filtros próprios.
+- **Editar:** filtros de gradação de cor estilo filme (Crux · Pinterest, Lyra · VSCO e Cygnus · Foodie; desde a versão 2.15 só ficam filtros medidos com foto original e editada, além do Pinterest e do VSCO), grão fino, médio ou grosso, ajustes finos, favoritos e filtros próprios.
 - **Bordas:** prontas (branca fina e grossa, polaroid, filme preto, filme claro, selo, preta fina, cantos arredondados) e próprias, com cor, espessura por lado, formato reto, arredondado ou selo, texto lateral, número e marcas de filme.
 - **Dump do mês:** mosaico de 5 a 13 fotos em 1:1 (1080 × 1080) ou 9:16 (1080 × 1920), com título, legenda, texto lateral e filtro para todas as fotos.
 - **Exportar** em JPG ou PNG.

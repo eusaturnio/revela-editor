@@ -1,5 +1,7 @@
 # Filmes Andromeda
 
+> **Removida na versão 2.15.** A aba saiu porque nenhum destes filmes tinha um par de foto original e editada para conferir. Este arquivo fica como histórico, e as tabelas continuam no histórico do git.
+
 Aba de filmes medidos (versão 2.8). Cada filtro é uma tabela de cor 3D (3D LUT) tirada da coleção HaldCLUT de simulação de filmes, a mesma usada no RawTherapee, no G'MIC e no darktable, em vez de valores de ajuste montados no olho.
 
 ## Origem e licença

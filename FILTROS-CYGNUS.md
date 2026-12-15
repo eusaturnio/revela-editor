@@ -1,5 +1,7 @@
 # Filmes Cygnus
 
+> **Versão 2.15:** a aba Cygnus · Foodie ficou só com o FL1, o único filtro medido a partir de um par de foto original e editada. Os outros 21 filtros descritos abaixo saíram e continuam no histórico do git.
+
 Recriações de cor dos filtros mais usados de um app de câmera popular para fotos de comida e do dia a dia (versão 2.7). Os nomes seguem os códigos curtos que os usuários usam para falar desses filtros. O app de origem não publica os valores, então cada filtro é uma aproximação feita a partir das fontes abaixo. Nenhum LUT nem imagem do app foi copiado.
 
 ## Ordem
