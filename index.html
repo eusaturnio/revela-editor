@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.19">
+<meta name="revela-ver" content="2.20">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -408,6 +408,52 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
 
 /* 2.4: salvar como filtro vira ícone na lateral */
 #pFil #bMk{display:none!important}
+
+/* 2.20: tela de edição em três partes: barra no topo, painel de filtros abaixo da foto, navegação fixa no rodapé */
+.xb{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:var(--pill);background:var(--ink);color:#0c0d0f;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;flex:none}
+.xb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.xb:disabled{opacity:.35}
+.xb[hidden]{display:none}
+#pEnh .mbar{display:none}
+@media(max-width:860px){
+ header{border-bottom:0;height:60px;gap:8px;padding:0 10px}
+ body[data-stage=enhance] #steps,body[data-stage=filters] #steps,body[data-stage=borders] #steps{display:none}
+ body[data-stage=enhance] .brand,body[data-stage=filters] .brand,body[data-stage=borders] .brand{width:42px;height:42px;padding:0;justify-content:center;background:var(--p2);border:1px solid var(--line)}
+ .tools{position:static;flex-direction:row;margin-left:auto;gap:0;padding:2px 4px;border-radius:var(--pill);background:var(--p2);border:1px solid var(--line)}
+ .tools .ib,#bNew{background:none!important;border:0;width:36px;height:36px;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #bNew{order:1}#bCmp{order:2}#bSave{order:3}#bStar{order:4}#bUndo{order:5}#bRedo{order:6}
+ body:not([data-stage=enhance]):not([data-stage=filters]):not([data-stage=borders]) .tools{display:none}
+ body[data-stage=dump] .xb{margin-left:auto}
+ #editor{background:var(--bg);grid-template-rows:minmax(0,1fr) minmax(0,46%)}
+ #panel{border:0;background:var(--bg);padding:8px 8px 0}
+ #panel .ps{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:14px 14px 6px;margin-bottom:8px}
+ #panel .pf{background:var(--p1);border:1px solid var(--line);border-radius:22px;padding:2px 6px!important;margin-bottom:calc(env(safe-area-inset-bottom) + 6px);gap:0}
+ #pEnh .pf .row2{display:none}
+ #pEnh .mbar{display:flex}
+ #bSkip{padding:6px 0 2px}
+ .mbar{margin:0}
+ .mbar button{min-height:56px;gap:4px}
+ .mbar button.on:after{display:none}
+ .mbar span{text-transform:none;letter-spacing:.01em;font-size:12px}
+ #pFil .ph,#pBrd .ph,#pEnh .ph{display:flex;order:0;margin:0 2px 8px;align-items:baseline}
+ .ph h2{font-size:21px!important;margin:0;line-height:1.1}
+ .pills{gap:20px;padding:0 2px 10px}
+ .pills button{height:30px;padding:0;border:0;border-radius:0;background:none!important;color:var(--dim);font-size:13px;font-weight:600;letter-spacing:.11em}
+ .pills button.on{color:var(--ink)}
+ .pills button.on .app{opacity:.75}
+ .fg{grid-auto-columns:78px;gap:8px}
+ .fg .ft,.fg .fn0{width:78px}
+ .fg .ft{border-radius:10px}
+ .fg .ft span,.fn0 span{font-size:11px;letter-spacing:.01em;text-transform:none}
+ .fn0{border-radius:10px}
+ .lvl{margin:0 0 calc(env(safe-area-inset-bottom) + 6px);border:1px solid var(--line);border-radius:22px}
+}
+@media(max-width:420px){
+ .tools{padding:1px 2px}
+ .tools .ib,#bNew{width:33px;height:33px}
+ .xb{padding:0 13px;letter-spacing:.09em}
+ .xb svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -424,10 +470,10 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
   <button class="ib" id="bUndo" data-ta="undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="ib" id="bRedo" data-ta="redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
   <button class="ib" id="bCmp" data-ta="cmp" disabled><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 2v20"/></svg></button>
-  <button class="ib" id="bExp" data-ta="exp" disabled><svg viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 15v4.5h15V15"/></svg></button>
   <button class="ib" id="bSave" hidden disabled aria-label="Salvar como filtro" title="Salvar como filtro"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/><path d="M12 7.5v6M9 10.5h6"/></svg></button>
   <button class="ib" id="bStar" hidden aria-pressed="false" aria-label="Favoritar"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></button>
  </div>
+ <button class="xb" id="bExp" data-ta="exp" disabled><svg viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 15v4.5h15V15"/></svg><span data-t="export"></span></button>
 </header>
 <main>
  <section id="import">
@@ -462,6 +508,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
     <div class="pf">
      <div class="row2"><button class="btn" id="bSaveImg" data-t="save"></button><button class="btn pri go" id="bGoF" data-t="sFil"></button></div>
      <button class="lnk" id="bSkip" data-t="skip"></button>
+     <div class="mbar" role="tablist"><button data-c="enh" class="on"><svg viewBox="0 0 24 24"><path d="M5 19 15 9"/><path d="m14 6 1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/><path d="m19 12 .6-1.2L21 10l-1.4-.8L19 8l-.6 1.2L17 10l1.4.8z"/></svg><span data-t="sEnh"></span></button><button data-c="fil"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5h16"/></svg><span data-t="mFil"></span></button><button data-c="adj"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span data-t="mTool"></span></button><button data-c="brd"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span data-t="sBrd"></span></button></div>
     </div>
    </div>
    <div class="pv" id="pFil" hidden>
@@ -480,13 +527,13 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
      <button class="btn w" id="bMk" style="margin-top:var(--s4)" data-t="mkF"></button>
     </div>
     <div class="pf">
-     <div class="mbar" role="tablist"><button data-c="fil" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5h16"/></svg><span data-t="mFil"></span></button><button data-c="adj"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span data-t="mTool"></span></button><button data-c="brd"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span data-t="sBrd"></span></button></div>
+     <div class="mbar" role="tablist"><button data-c="enh"><svg viewBox="0 0 24 24"><path d="M5 19 15 9"/><path d="m14 6 1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/><path d="m19 12 .6-1.2L21 10l-1.4-.8L19 8l-.6 1.2L17 10l1.4.8z"/></svg><span data-t="sEnh"></span></button><button data-c="fil" class="on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5h16"/></svg><span data-t="mFil"></span></button><button data-c="adj"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span data-t="mTool"></span></button><button data-c="brd"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span data-t="sBrd"></span></button></div>
      <div class="row2"><button class="btn" id="bBack" data-t="back"></button><button class="btn pri" id="bExp2" data-t="export"></button></div>
     </div>
    </div>
    <div class="pv" id="pBrd" hidden>
     <div class="ps">
-     <div class="ph"><h2 class="disp" data-t="sFil"></h2></div>
+     <div class="ph"><h2 class="disp" data-t="sBrd"></h2></div>
      
      <div class="fsel" id="bSet">
       <div class="th"><span class="nm" id="bName"></span><button class="lnk" id="bRen" data-t="rename" hidden></button><button class="lnk" id="bDel" data-t="delete" hidden></button><button class="lnk" id="bNone" data-t="remove" hidden></button></div>
@@ -507,7 +554,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
      <button class="btn w" id="bNewB" style="margin-top:var(--s4)" data-t="mkB"></button>
     </div>
     <div class="pf">
-     <div class="mbar" role="tablist"><button data-c="fil"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5h16"/></svg><span data-t="mFil"></span></button><button data-c="adj"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span data-t="mTool"></span></button><button data-c="brd" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span data-t="sBrd"></span></button></div>
+     <div class="mbar" role="tablist"><button data-c="enh"><svg viewBox="0 0 24 24"><path d="M5 19 15 9"/><path d="m14 6 1-2 1 2 2 1-2 1-1 2-1-2-2-1z"/><path d="m19 12 .6-1.2L21 10l-1.4-.8L19 8l-.6 1.2L17 10l1.4.8z"/></svg><span data-t="sEnh"></span></button><button data-c="fil"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 15.5h16"/></svg><span data-t="mFil"></span></button><button data-c="adj"><svg viewBox="0 0 24 24"><path d="M4 8h8M18 8h2M4 16h2M12 16h8"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span data-t="mTool"></span></button><button data-c="brd" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1"/><rect x="7.5" y="7.5" width="9" height="9"/></svg><span data-t="sBrd"></span></button></div>
      <div class="row2"><button class="btn" id="bBack2" data-t="back"></button><button class="btn pri" id="bExp3" data-t="export"></button></div>
     </div>
    </div>
@@ -1441,7 +1488,7 @@ function lvBrd(){
 const FINE=[{p:'exp',l:'Exposição',a:-100,b:100,d:100,u:' EV'},{p:'con',l:'Contraste',a:-100,b:100},{p:'temp',l:'Temperatura',a:-100,b:100},{p:'tint',l:'Matiz',a:-100,b:100},{p:'sat',l:'Saturação',a:-100,b:100},{p:'hi',l:'Realces',a:-100,b:100},{p:'sh',l:'Sombras',a:-100,b:100},{p:'wh',l:'Brancos',a:-100,b:100},{p:'bl',l:'Pretos',a:-100,b:100}];
 const thumbCv={};
 function renderFil(){
- const F=S.F;if(F.cat!=='adj'&&!FCATS.includes(F.cat))F.cat='pin';if(F.cat!=='adj')UI.film=F.cat;$$('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===F.cat));$$('#pFil .mbar button').forEach(b=>b.classList.toggle('on',b.dataset.c===(F.cat==='adj'?'adj':'fil')));
+ const F=S.F;if(F.cat!=='adj'&&!FCATS.includes(F.cat))F.cat='pin';if(F.cat!=='adj')UI.film=F.cat;$$('#cats button').forEach(b=>b.classList.toggle('on',b.dataset.c===F.cat));$$('#pFil .mbar button').forEach(b=>b.classList.toggle('on',b.dataset.c===(F.cat==='adj'?'adj':'fil')));{const h=$('#pFil .ph h2');if(h)h.textContent=F.cat==='adj'?T.mTool:T.mFil;}
  const adj=F.cat==='adj',lite=true;$('#fg').hidden=adj;$('#fine').hidden=true;$('#fISl').hidden=lite;$('#fsel').hidden=adj||!(F.id&&F.id.startsWith('my_')&&FBY[F.id]);$('#cats').hidden=adj;$('#catRow').hidden=adj;$('#tcats').hidden=!adj;$('#tg').hidden=!adj;$('#bMk').hidden=false;if(adj)renderTiles();
  const g=$('#fg');g.innerHTML='';const head=t=>{const h=document.createElement('h3');h.className='fh';h.textContent=t;g.appendChild(h);},note=t=>{const e=document.createElement('p');e.className='empty';e.textContent=t;g.appendChild(e);};
  const groups=adj?[]:[[null,tabList(F.cat),F.cat==='fav'?T.favEmpty:F.cat==='my'?T.myEmpty:null]];
@@ -1457,7 +1504,7 @@ function renderFil(){
 }
 function paintThumb(id){const c=thumbCv[id],t=S.thumbs&&S.thumbs[id];if(!c||!t)return;c.width=t.width;c.height=t.height;ctx2d(c).putImageData(t,0,0);}
 function pickF(id){const b=snap();S.F.id=id;const f=FBY[id];if(f&&f.gr){S.F.grT=f.gr.t;S.F.grA[f.gr.t]=f.gr.a;S.F.grAuto=false;}else if(f&&f.id.startsWith('my_')){if(S.F.grAuto)S.F.grT='off';}else autoGrain(f);commitHist(b);renderFil();reqGrade();}
-function goCat(c){if(LV)lvEnd(true);if(c==='brd'){if(S.stage!=='borders')goBorders();return;}if(c==='fil')c=UI.film||'pin';S.F.cat=c;if(c!=='adj')UI.film=c;if(S.stage!=='filters')setStage('filters');renderFil();
+async function goCat(c){if(LV)lvEnd(true);if(c==='enh'){if(S.stage!=='enhance')setStage('enhance');return;}if(c==='brd'){if(S.stage!=='borders')goBorders();return;}if(S.stage==='enhance'){await goFilters(false);if(S.stage!=='filters')return;}if(c==='fil')c=UI.film||'pin';S.F.cat=c;if(c!=='adj')UI.film=c;if(S.stage!=='filters')setStage('filters');renderFil();
  const on=$('#cats button.on');if(on&&on.scrollIntoView&&c!=='adj')on.scrollIntoView({block:'nearest',inline:'center'});}
 $$('#cats button,.mbar button').forEach(b=>b.onclick=()=>goCat(b.dataset.c));
 /* ferramentas: blocos com ícone, um por ajuste, e o grão */
