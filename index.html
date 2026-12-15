@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.20">
+<meta name="revela-ver" content="2.21">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -661,7 +661,7 @@ body[data-stage=enhance] .brand i,body[data-stage=filters] .brand i,body[data-st
  </form>
 </div>
 <div id="toast" role="status"></div>
-<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="file" accept="image/*,.dng,.cr2,.cr3,.nef,.nrw,.arw,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.erf,.raw" hidden>
 
 <script>
 /* ===== Textos da interface (um só lugar, pronto para tradução) ===== */
@@ -687,7 +687,7 @@ const T={
  busy:'Processando…',opening:'Abrindo…',applying:'Aplicando…',saving:'Salvando…',preparing:'Preparando…',rendering:'Gerando…',
  cvOn:'OpenCV ativo',cvOff:'Modo JavaScript',cvFail:'O OpenCV falhou. Se travar, recarregue.',
  swapQ:'Trocar a foto?',swapM:'As edições desta foto somem. O original não muda.',swap:'Trocar',
- notImg:'Isso não é uma imagem.',badFmt:'Formato não suportado. Use JPG, PNG ou WEBP.',
+ notImg:'Isso não é uma imagem.',badFmt:'Formato não suportado. Use JPG, PNG, WEBP, HEIC ou RAW.',rawNo:'Não consegui abrir esse RAW neste aparelho, e ele não traz uma prévia dentro.',rawPrev:(w,h)=>'RAW aberto pela foto que a câmera guarda dentro dele ('+w+' × '+h+' px).',
  reduced:(mp,w,h)=>'Foto de '+mp+' MP reduzida para '+w+' × '+h+' px (limite do navegador).',
  upOn:(w,h)=>'Sai em '+w+' × '+h+' px.',upOff:'Tamanho original.',upBlk:l=>' '+l+' acima do limite deste aparelho.',
  autoOk:'Automático aplicado.',nothing:'Nada para salvar ainda.',vSaved:(w,h)=>'Versão salva ('+w+' × '+h+' px).',
@@ -1231,18 +1231,67 @@ document.addEventListener('drop',e=>{const fs=e.dataTransfer?[...e.dataTransfer.
 async function confirmReplace(){if(!S.loaded)return true;return ask(T.swapQ,T.swapM,T.swap);}
 function drawTo(img,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const o=S.space==='display-p3'?{colorSpace:'display-p3',willReadFrequently:true}:{willReadFrequently:true};const x=c.getContext('2d',o);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);let d;try{d=S.space==='display-p3'?x.getImageData(0,0,w,h,{colorSpace:'display-p3'}):x.getImageData(0,0,w,h);}catch(e){d=x.getImageData(0,0,w,h);}c.width=c.height=1;return d;}
 function stepDown(img,w,h){/* reduz em etapas para manter a qualidade */let src=img,sw=img.naturalWidth||img.width,sh=img.naturalHeight||img.height;const tmp=[];while(sw/2>w*1.4){const c=document.createElement('canvas');c.width=Math.round(sw/2);c.height=Math.round(sh/2);const x=c.getContext('2d',S.space==='display-p3'?{colorSpace:'display-p3'}:undefined);x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;sw=c.width;sh=c.height;tmp.push(c);}const d=drawTo(src,w,h);tmp.forEach(c=>c.width=c.height=1);return d;}
+/* ---------- RAW: abre o arquivo do jeito do aparelho; se ele não souber, usa a foto JPEG que a câmera guarda dentro do RAW ---------- */
+const RAWX=/\.(dng|cr2|cr3|crw|nef|nrw|arw|srf|sr2|raf|orf|rw2|rwl|pef|srw|x3f|3fr|fff|iiq|erf|kdc|dcr|mos|mrw|mef|raw)$/i;
+function isRaw(f){return RAWX.test((f&&f.name)||'')||/^image\/x-(adobe-dng|canon|nikon|sony|fuji|olympus|panasonic|pentax|samsung)/i.test((f&&f.type)||'');}
+function isImgFile(f){return /^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name||'')||isRaw(f);}
+/* orientação gravada no cabeçalho TIFF do RAW (DNG, CR2, NEF, ARW, ORF, RW2, PEF...) */
+function rawOrient(b){
+ if(b.length<16)return 1;const le=b[0]===0x49&&b[1]===0x49,be=b[0]===0x4d&&b[1]===0x4d;if(!le&&!be)return 1;
+ const u16=o=>le?b[o]|b[o+1]<<8:b[o]<<8|b[o+1],u32=o=>le?(b[o]|b[o+1]<<8|b[o+2]<<16|b[o+3]<<24)>>>0:((b[o]<<24|b[o+1]<<16|b[o+2]<<8|b[o+3])>>>0);
+ const ifd=u32(4);if(ifd<8||ifd+2>b.length)return 1;const n=u16(ifd);
+ for(let i=0;i<n&&i<400;i++){const e=ifd+2+i*12;if(e+12>b.length)break;if(u16(e)===0x0112){const v=u16(e+8);return v>=1&&v<=8?v:1;}}
+ return 1;}
+/* acha cada JPEG embutido, mede pelo SOF e devolve o maior (ignora os blocos sem perdas do próprio sensor) */
+function rawJpegs(b){
+ const out=[],L=b.length;
+ for(let s=0;s<L-4;s++){
+  if(b[s]!==0xff||b[s+1]!==0xd8||b[s+2]!==0xff)continue;
+  let p=s+2,w=0,h=0,ok=false,end=0,guard=0,sofOk=false;
+  while(p+2<=L&&guard++<4000){
+   if(b[p]!==0xff){break;}
+   let m=b[p+1];if(m===0xff){p++;continue;}
+   if(m===0xd9){end=p+2;ok=true;break;}
+   if(m===0x01||(m>=0xd0&&m<=0xd7)){p+=2;continue;}
+   if(p+4>L)break;
+   const len=b[p+2]<<8|b[p+3];if(len<2||p+2+len>L)break;
+   if(m>=0xc0&&m<=0xcf&&m!==0xc4&&m!==0xc8&&m!==0xcc){h=b[p+5]<<8|b[p+6];w=b[p+7]<<8|b[p+8];sofOk=m===0xc0||m===0xc1||m===0xc2;}
+   p+=2+len;
+   if(m===0xda){/* dados comprimidos até o próximo marcador de verdade */
+    while(p+1<L){if(b[p]===0xff){const n2=b[p+1];if(n2===0||(n2>=0xd0&&n2<=0xd7)||n2===0xff){p+=n2===0xff?1:2;continue;}break;}p++;}
+   }
+  }
+  if(ok&&sofOk&&w>0&&h>0){out.push({s,e:end,w,h});s=end-1;}
+ }
+ out.sort((a,c)=>c.w*c.h-a.w*a.h||(c.e-c.s)-(a.e-a.s));return out;}
+/* a orientação que o próprio JPEG traz, se trouxer */
+function jpgOrient(j){
+ let p=2;while(p+4<j.length){if(j[p]!==0xff)return 0;const m=j[p+1],len=j[p+2]<<8|j[p+3];if(m===0xda||m===0xd9)return 0;
+  if(m===0xe1&&j[p+4]===0x45&&j[p+5]===0x78&&j[p+6]===0x69&&j[p+7]===0x66){const t=j.subarray(p+10,p+2+len);const o=rawOrient(t);return o;}
+  p+=2+len;}return 0;}
+/* põe um Exif mínimo só com a orientação, para o aparelho girar a foto sozinho */
+function withOrient(j,o){
+ const a=new Uint8Array([0xff,0xe1,0,34,0x45,0x78,0x69,0x66,0,0,0x49,0x49,0x2a,0,8,0,0,0,1,0,0x12,0x01,3,0,1,0,0,0,o,0,0,0,0,0,0,0]);
+ const r=new Uint8Array(j.length+a.length);r.set(j.subarray(0,2),0);r.set(a,2);r.set(j.subarray(2),2+a.length);return r;}
+function rawExtract(bytes){
+ const js=rawJpegs(bytes);if(!js.length)return null;const best=js[0];
+ let j=bytes.slice(best.s,best.e);const o=rawOrient(bytes);
+ if(o>1&&!jpgOrient(j))j=withOrient(j,o);
+ return {bytes:j,w:best.w,h:best.h};}
 async function openFile(f,mode){
- if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name)){toast(T.notImg);return;}
+ if(!isImgFile(f)){toast(T.notImg);return;}
  const done=await withBusy(T.opening,async()=>{
   const st0=S.stage;if(S.stage!=='enhance'&&S.stage!=='filters'&&S.stage!=='borders'){$('#import').hidden=true;$('#dump').hidden=true;$('#editor').hidden=false;}
-  const bytes=new Uint8Array(await f.arrayBuffer());
+  let bytes=new Uint8Array(await f.arrayBuffer()),mime=f.type,rawPrev=false;
+  let url=URL.createObjectURL(f),img=new Image();img.decoding='async';img.src=url;
+  let okd=true;try{await img.decode();}catch(e){okd=false;URL.revokeObjectURL(url);}
+  if(!okd&&isRaw(f)){const x=rawExtract(bytes);if(x){bytes=x.bytes;mime='image/jpeg';rawPrev=true;url=URL.createObjectURL(new Blob([bytes],{type:mime}));img=new Image();img.decoding='async';img.src=url;try{await img.decode();okd=true;}catch(e){URL.revokeObjectURL(url);}}}
+  if(!okd){setStage(st0);toast(isRaw(f)?T.rawNo:T.badFmt,5000);return;}
   const icc=await readICC(bytes);
-  const url=URL.createObjectURL(f);const img=new Image();img.decoding='async';img.src=url;
-  try{await img.decode();}catch(e){URL.revokeObjectURL(url);setStage(st0);toast(T.badFmt,5000);return;}
   let w0=img.naturalWidth,h0=img.naturalHeight,w=w0,h=h0,reduced=false;
   if(w*h>MAXPX){const k=Math.sqrt(MAXPX/(w*h));w=Math.floor(w*k);h=Math.floor(h*k);reduced=true;}
   S.space=(icc&&/p3/i.test(icc.desc)&&P3OK)?'display-p3':'srgb';
-  S.icc=icc;S.file=f;S.bytes=bytes;S.mime=f.type;S.name=(f.name||'foto').replace(/\.[^.]+$/,'');
+  S.icc=icc;S.file=f;S.bytes=bytes;S.mime=mime;S.name=(f.name||'foto').replace(/\.[^.]+$/,'');
   const full=reduced?stepDown(img,w,h):drawTo(img,w,h);
   const vw=Math.max(innerWidth,innerHeight)*Math.min(2,devicePixelRatio||1);
   const PL=isMobile?Math.min(1440,Math.max(1080,Math.round(vw*0.75))):Math.min(2048,Math.max(1400,Math.round(vw*0.8)));
@@ -1258,7 +1307,7 @@ async function openFile(f,mode){
   S.auto=r.auto;S.loaded=true;S.P=DP();S.P.wbG=r.auto.wbG;S.F=DF();S.B=null;S.gPrev=null;S.gPrevKey=null;S.lastPS=null;S.versions=[];S.H={enh:{u:[],r:[]},fil:{u:[],r:[]},brd:{u:[],r:[]}};S.baseKey=null;S.thumbsKey=null;S.basePrev=null;S.enhKey='orig';S.gradeKey=null;S.lastExport=null;
   $('#dims').textContent=w+' × '+h+' px';
   if(mode==='edit')S.stage='enhance';else setStage('enhance');renderTools();renderVers();renderFil();
-  if(reduced)toast(T.reduced(Math.round(w0*h0/1e6),w,h),6000);
+  if(rawPrev)toast(T.rawPrev(w0,h0),6000);else if(reduced)toast(T.reduced(Math.round(w0*h0/1e6),w,h),6000);
  return true;
  });
  if(done&&mode==='edit')await goFilters(true);
@@ -2006,7 +2055,7 @@ function calUI(){
 function dReady(){if(CAL()){const {n}=calInfo();return !!D.bg||D.cp.slice(0,n).some(Boolean);}return D.ph.length>=DMIN;}
 function openDump(){setStage('dump');dUI();dDraw();}
 function setMode(m){D.mode=m;dSwap=-1;dUI();dDraw();}
-const dfile=document.createElement('input');dfile.type='file';dfile.accept='image/*';dfile.multiple=true;dfile.hidden=true;document.body.appendChild(dfile);
+const dfile=document.createElement('input');dfile.type='file';dfile.accept='image/*,.dng,.cr2,.cr3,.nef,.nrw,.arw,.raf,.orf,.rw2,.pef,.srw,.3fr,.iiq,.erf,.raw';dfile.multiple=true;dfile.hidden=true;document.body.appendChild(dfile);
 let dfTo=null;function dPick(to,multi){dfTo=to;dfile.multiple=!!multi;dfile.click();}
 $('#dAdd').onclick=$('#dAdd0').onclick=()=>{if(CAL())dPick({k:'days'},true);else if(D.ph.length<DMAX)dPick(null,true);};
 $('#dBg').onclick=()=>dPick({k:'bg'},false);
@@ -2026,10 +2075,12 @@ function dPixels(src,w0,h0,w,h){let s2=src,sw=w0,sh=h0;const tmp=[];
 function dHead(url){return new Promise(r=>{const img=new Image();let ok=0;const go=()=>{if(!ok){ok=1;r(img);}};img.onload=go;img.onerror=()=>{if(!ok){ok=1;r(null);}};img.src=url;if(img.decode)img.decode().then(go,()=>{});});}
 async function dLoad(f,pre,LONG){
  const bytes=await (pre||f.arrayBuffer());
- const blob=new Blob([bytes],{type:f.type||'image/jpeg'});
- const url=URL.createObjectURL(blob);let img=null;
+ let blob=new Blob([bytes],{type:f.type||'image/jpeg'});
+ let url=URL.createObjectURL(blob),img=null;
  try{
-  img=await dHead(url);if(!img||!img.naturalWidth)return null;
+  img=await dHead(url);
+  if((!img||!img.naturalWidth)&&isRaw(f)){const x=rawExtract(new Uint8Array(bytes));if(x){URL.revokeObjectURL(url);blob=new Blob([x.bytes],{type:'image/jpeg'});url=URL.createObjectURL(blob);img=await dHead(url);}}
+  if(!img||!img.naturalWidth)return null;
   const w0=img.naturalWidth,h0=img.naturalHeight,k=Math.min(1,(LONG||DLONG)/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
   let id=null;
   if(window.createImageBitmap){try{
@@ -2050,7 +2101,7 @@ async function dLoad(f,pre,LONG){
  }finally{URL.revokeObjectURL(url);if(img){img.onload=img.onerror=null;img.src='';}}
 }
 async function dAddFiles(fs){
- fs=fs.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name));
+ fs=fs.filter(isImgFile);
  if(!fs.length){toast(T.noImgs);return;}
  const room=DMAX-D.ph.length;if(room<=0){toast(T.dFull);return;}
  D.over=fs.length>room?fs.length-room:0;
@@ -2069,7 +2120,7 @@ async function dAddFiles(fs){
  const msg=[];if(fs.length>room)msg.push(T.dOnly(room,fs.length));if(bad)msg.push(T.dBad(bad));if(err)msg.push(T.dErr(err.message||String(err)));if(msg.length)toast(msg.join(' '),6000);
 }
 async function calAdd(fs,to){
- fs=fs.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(f.name));
+ fs=fs.filter(isImgFile);
  if(!fs.length){toast(T.noImgs);return;}
  const {n}=calInfo();let slots=[];
  if(to.k==='bg')slots=['bg'];else if(to.k==='day')slots=[to.d];
