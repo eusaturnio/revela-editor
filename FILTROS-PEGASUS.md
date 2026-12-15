@@ -7,3 +7,4 @@ A prévia do 2Shoot sem assinatura tem a marca d'água grande no meio e o aviso 
 | Filtro | Grupo no app | Erro médio na metade de conferência (de 255) | Sem filtro |
 |---|---|---|---|
 | 400 Frontier | Legends | 2,7 | 6,6 |
+| F 200 | Legends | 2,5 | 6,0 |
