@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Revela, editor de fotos</title>
 <meta name="referrer" content="no-referrer">
-<meta name="revela-ver" content="2.23">
+<meta name="revela-ver" content="2.24">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1113,6 +1113,10 @@ const FAM=(()=>{const q=f=>f.p0||f.p,shH=f=>{const g=q(f).grade&&q(f).grade.sh;r
  AND.forEach(f=>{if(f.br&&m[f.br]&&!m[f.br].includes(f))m[f.br].push(f);f.tg.forEach(t=>{if(t!=='pb'&&m[t]&&!m[t].includes(f))m[t].push(f);});});return m;})();
 if(!PEG.length){const b=document.querySelector('#cats button[data-c=peg]');if(b)b.remove();}
 for(const c in FAM)if(!FAM[c].length){const b=document.querySelector('#cats button[data-c='+c+']');if(b)b.remove();}
+/* 2.24: os filtros ganharam nomes de músicas (escolha do Wes). O nome antigo do filme fica guardado em n0, sem aparecer na tela,
+   para poder voltar depois: basta apagar a linha FILMS.forEach abaixo. As famílias (Kodak, Fuji, Populares) já foram montadas pelos nomes antigos */
+const SONGS={"Kodak ColorPlus 200": "Summertime Sadness", "Kodak 200": "Holiday", "Kodak Ektachrome E100": "Vogue", "Kodak 400": "Still Into You", "Kodak UltraMax": "Hungry Like the Wolf", "Kodak Portra 800": "Moonlight", "Fujifilm 400": "How Soon Is Now?", "Kodak Gold 200": "West Coast", "Street Savvy 400": "Habits", "Kodak Portra 160": "Thank You", "Kodak Portra 400": "No Ordinary Love", "Kodak Vision3 250D": "Wish You Were Here", "Candido": "Telepatía", "Fujifilm 200": "This Charming Man", "Kodak Pro Image 100": "Here with Me", "Kodak Ektacolor Pro 160": "Breathe", "Ilford Ilfocolor": "Cinnamon Girl", "Riviera": "Rio", "A6": "Video Games", "A6 PRO": "Life for Rent", "C1": "Smooth Operator", "C1 PRO": "The Sweetest Taboo", "E4": "La Isla Bonita", "J2": "Comfortably Numb", "WE1 PRO": "Ray of Light", "WE1": "Brooklyn Baby", "WE4 PRO": "After the Storm", "WE11 PRO": "White Flag", "FP2": "Cool Girl", "FP8": "Sand in My Shoes", "FA1": "Time", "06": "Dark Paradise", "FL1": "Melting", "400 Frontier": "Save a Prayer", "F 200": "Ordinary World", "Contax G2": "Echoes", "K 400 I": "The Only Exception", "Noritsu": "Ain't It Fun", "Reala": "Paradise"};
+FILMS.forEach(f=>{if(SONGS[f.n]){f.n0=f.n;f.n=SONGS[f.n];}});
 const FCATS=['fav','pop','pin','lyr','cyg','peg','kod','fuj','qte','fri','viv','des','pb','my'];
 /* filtros próprios ficam no topo da aba do filtro em que foram baseados, junto dos favoritos; sem base, em Filmes Crux */
 function myHome(m){if(!okId(m.base)||!FBY[m.base]||m.base.startsWith('my_')){const c=m.p&&m.p.chain&&m.p.chain[0];if(c&&c.p){const j=JSON.stringify(c.p),f=[...PIN,...CAN,...LYR,...CYG,...PEG,...AND].find(x=>JSON.stringify(x.p)===j||(x.p0&&JSON.stringify(x.p0)===j));m.base=f?f.id:null;}else m.base=null;}
